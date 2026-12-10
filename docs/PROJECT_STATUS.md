@@ -103,3 +103,19 @@ Correctif proposé : `data-href` n'est pas un lien, `data-id` n'est pas une cibl
 - GitHub `main`, correctif `2f4e8c5a38769151ffea1f618d76adba20a35505`; CI [#38942191701](https://github.com/takatakca/mimt/actions/runs/38942191701) réussie (tests PostgreSQL 16 isolés et build Web).
 - Les acquittements `takatak_outbox` sont désormais conditionnels au **bail effectivement détenu** : un ancien processus dont le bail a été repris ne peut plus écraser un statut de livraison ou un délai de nouvelle tentative. Les implémentations Postgres et mémoire et le contrat de Repository sont mis à jour; aucun changement de schéma requis.
 - L'intégration réceptrice TAKATAK doit malgré tout dédupliquer les événements via l'ID stable; garanties *at-least-once* uniquement. **Aucun déploiement confirmé** : les workflows Web et API de ce commit ont été `skipped`.
+
+## Vérification de l'état réel — 10 décembre 2026 (America/Toronto)
+
+Voir [l'audit complet du 10 décembre](FINALIZATION_AUDIT_2026-12-10.md). État **NON finalisé / LIVE non prouvé** :
+
+- Dépôt exact `takatakca/mimt`, main `dc75a3921bb9483752ab1f2f3aa189822c5a44ff`; CI #38942679092 verte. API CD #38942818999 et Web CD #38942819041 `skipped`. Aucun SHA live prouvé par `deploy-version.txt`.
+- Les pages publiques /forfaits et /en/plans annoncent 12,99 $ Essentiel / 29,99 $ Premium et Free app-à-app sans numéro; /comparer conserve un ancien Free 30 min/50 textos et Premium 19,99 $. Le code source `packages/shared/src/plans.ts` conserve encore les anciens plans (Free 30 PSTN min/50 SMS; Premium 19,99 $). Décision de prix/proposition non prise par cet audit.
+- Les pages IA publiques nomment Claude/Anthropic, annoncent une limite de cinq minutes et des caps $2/$10/$25; le code source dit fournisseur/caps non confirmés. Les pages Web app FR et EN se contredisent quant à l'ouverture; le site EN annonce démarrage/paiement, le code du site décrit une liste d'attente.
+- Le mobile conserve des tests natifs à faire; l'API/base dédiée, l'auth, la téléphonie, les webhooks, les paiements et 9-1-1 ne sont pas vérifiés en production. Les notes antérieures ne donnent aucune preuve d'une base Supabase MIMT dédiée ni d'un serveur API déployé.
+- Les pages /healthz, /readyz et /deploy-version.txt ne sont pas confirmées. Les tentatives directes du runtime ont échoué à la résolution DNS; les pages marketing lisibles par indexation ne prouvent pas la disponibilité applicative.
+- Performance/Lighthouse/PageSpeed/Core Web Vitals : aucune mesure numérique fiable obtenue. Ne pas publier de score ou de déclaration de performance.
+- Fongo Mobile/Works et Quo sont documentés comme références concurrentielles dans l'audit; Fongo établit un benchmark gratuit (numéro/appels Canada, et offre entreprise gratuite jusqu'à six postes), Quo un benchmark d'essai de 7 jours, d'AI et de fonctions PBX. Aucun essai ni achat n'a été effectué.
+
+Contrôles ajoutés sur `agent/mimt-finalization-20261210` : tests de canonicals/hreflang pour 28 routes, régressions pour les promesses IA non confirmées; PR [#2](https://github.com/takatakca/mimt/pull/2) ouverte; CI [#48655394241](https://github.com/takatakca/mimt/actions/runs/48655394241) verte, artéfact skipped (PR). Non fusionnée. Aucun déploiement.
+
+**Bloqueurs exigeant Matt :** confirmer la source de vérité commerciale et le statut de lancement; ouvrir l'accès autorisé Coolify/hébergement + Supabase MIMT Canada; mettre les secrets préexistants dans le gestionnaire de secrets (pas dans le chat); confirmer prestataire 9-1-1, CRTC/CCTS, revue Loi 25/conditions/taxes et comptes/testeurs natifs. Garder les gates fermées tant que sauvegarde/restauration, migration/RLS et readiness ne sont pas vérifiées.

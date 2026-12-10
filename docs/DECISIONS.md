@@ -66,3 +66,11 @@ Les quotas partagés PostgreSQL conservés sous HMAC ne sont supprimés que lors
 ## D-20 — Rejet des acquittements par travailleurs à bail périmé (16 octobre 2026)
 
 Une réservation `takatak_outbox` n'accorde le droit d'acquitter ou de modifier les tentatives qu'au détenteur de la valeur exacte de `next_attempt_at` retournée par `claimDueOutbox`. PostgreSQL compare la valeur dans le `WHERE` de l'`UPDATE`; la mémoire suit la même règle. Cette protection ne remplace pas la déduplication `id` par le destinataire TAKATAK, nécessaire après une retransmission réseau. Aucune migration; CI `38942191701` réussie. Aucun chemin 9-1-1 affecté.
+
+## Addendum d'audit — 10 décembre 2026 (aucune approbation produit)
+
+Les pages publiques observées montrent une offre et un état de lancement différents des sources de vérité actuelles du dépôt : forfaits à 12,99/29,99 $ sur /forfaits et /en/plans, ancien prix Free/Premium sur /comparer, promesses IA (fournisseur Claude/Anthropic, limite 5 minutes, caps $2/$10/$25) et divergence d'ouverture de l'App Web FR/EN. Le code partagé conserve les anciens prix/limites; les pages IA et App Web du dépôt indiquent que certaines fonctions ne sont pas encore disponibles.
+
+**Cet addendum n'autorise ni ne ratifie les promesses du site live.** Ne pas changer prix, caps, fournisseur, durée, capacité, statut de lancement, paiement ou texte contractuel sans validation Matt et preuve que l'API, le contrat fournisseur, le mécanisme de consentement, la facturation et les limites appliquées correspondent. Pour la parité FR/EN, choisir d'abord un statut de lancement vérifié; ne pas remplacer une version par une autre à l'aveugle.
+
+Les tests automatiques de canoniques/hreflang et de claims IA sont sur la branche `agent/mimt-finalization-20261210`, PR #2 ouverte; CI #48655394241 réussie. La PR n'est pas fusionnée. Aucune mise en production n'est autorisée par ces tests; vérifier d'abord l'état actuel des gates CD.

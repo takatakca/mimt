@@ -53,8 +53,12 @@ jobs:
         env:
           NEXT_PUBLIC_FORMS_ENDPOINT: ${{ vars.MIMT_WEB_FORMS_ENDPOINT }}
         run: pnpm --filter @mimt/web build
+      - name: Test unapproved AI claims
+        run: node --test apps/web/scripts/check-claims.test.mjs
       - name: Check bilingual static export
         run: node apps/web/scripts/check-export.mjs
+      - name: Test bilingual canonical and hreflang metadata
+        run: node --test apps/web/scripts/check-alternates.test.mjs
       - name: Check static link checker unit tests
         run: node --test apps/web/scripts/check-links.test.mjs
       - name: Check links and anchor targets on exported pages

@@ -118,3 +118,16 @@ Depuis `2f4e8c5a`, chaque acquittement d'une sortie `takatak_outbox` exige l'éc
 - CI code [#38942191701](https://github.com/takatakca/mimt/actions/runs/38942191701) réussie.
 - API CD [#38942429824](https://github.com/takatakca/mimt/actions/runs/38942429824), Web CD [#38942429951](https://github.com/takatakca/mimt/actions/runs/38942429951) : **skipped**.
 - Garder les secrets de signature dans l'environnement et les garde-fous E911/copie Web intactes; exécuter le test de déduplication réel uniquement avec une instance MIMT et un receveur TAKATAK autorisés.
+
+## État de publication revérifié — 10 décembre 2026 (America/Toronto)
+
+- HEAD `main` observé : `dc75a3921bb9483752ab1f2f3aa189822c5a44ff`.
+- CI [#38942679092](https://github.com/takatakca/mimt/actions/runs/38942679092) : `success`.
+- Web [#38942819041](https://github.com/takatakca/mimt/actions/runs/38942819041) et API [#38942818999](https://github.com/takatakca/mimt/actions/runs/38942818999) : `skipped`.
+- Aucun release SHA live vérifié par `https://mimt.ca/deploy-version.txt`. `https://api.mimt.ca/healthz` et `/readyz` non confirmés; l'outil de consultation/réseau disponible n'a pas fourni de réponse HTTP vérifiable. Ne pas inférer que l'hôte est arrêté.
+- `MIMT_WEB_DEPLOY_ENABLED`, `MIMT_WEB_PARITY_REVIEWED`, variables/secret SSH, `MIMT_API_DEPLOY_ENABLED` et secrets Coolify ne sont pas établis comme prêts. Les deux workflows restent gated/skipped.
+- Ne pas déployer le contenu actuel du dépôt vers le site live sans décision explicite sur la divergence tarifaire/marketing indiquée dans [FINALIZATION_AUDIT_2026-12-10.md](FINALIZATION_AUDIT_2026-12-10.md). Le site public décrit des plans/applications différents de la source de vérité actuelle du dépôt.
+- PR d'audit [#2](https://github.com/takatakca/mimt/pull/2) : CI [#48655394241](https://github.com/takatakca/mimt/actions/runs/48655394241) verte sur SHA `329d87604eed227085babed30b91194861437210`; pas encore fusionnée. Le connecteur GitHub ne permet pas de lire les variables Actions/environnements actuels (endpoints de configuration refusés); l'état présent des gates ne peut donc pas être prouvé. Ne pas fusionner cette PR tant que ce point et le processus de déploiement n'ont pas été vérifiés.
+- Environnement d'exécution : résolution DNS vers mimt.ca, app.mimt.ca, api.mimt.ca et pagespeedonline.googleapis.com non disponible lors de la sonde directe. Les pages marketing restent consultables via l'index web; cela ne prouve ni l'état de l'API ni l'hébergement.
+
+**Séquence obligatoire avant tout deploy :** Matt confirme plans/état d'offre; session Coolify/SSH autorisée identifie exactement la ressource et docroot MIMT; marqueur `.mimt-web-managed` vérifié; sauvegarde complète hors docroot puis restauration testée; vérifier host key/secret manager; Supabase MIMT distinct avec migrations/RLS/backup; vérifier /readyz; confirmer les revues 9-1-1/légales et les tests; seulement ensuite activer les flags requis par workflow, vérifier SHA et rollback par ce runbook. Aucun déploiement réalisé le 10 décembre.
