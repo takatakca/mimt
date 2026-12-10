@@ -8,7 +8,7 @@
 - Vérification HTTPS directe depuis le runtime : `curl: (6) Could not resolve host` pour `mimt.ca`, `api.mimt.ca`, `app.mimt.ca`. Il s'agit d'une limite DNS/réseau de cet environnement; aucune conclusion de panne publique n'en découle.
 - Le site FR public présente Free 120 minutes app↔app, Essentiel 12,99 $, Premium 29,99 $ et activation au paiement. Le code versionné main affiche encore Free 30 min/50 SMS et Premium 19,99 $, et maintient le site en pré-lancement. Les affirmations publiques relatives au fournisseur IA et à l'état de l'App Web diffèrent également des sources du dépôt. **Ne pas publier le build main pour écraser le site public avant décision produit écrite et revue de parité visuelle FR/EN.**
 - `MIMT_WEB_DEPLOY_ENABLED`, `MIMT_WEB_PARITY_REVIEWED` et `MIMT_API_DEPLOY_ENABLED` doivent rester inactifs jusqu'à vérification autorisée du bon docroot, du marqueur, de la sauvegarde/restauration, du projet DB MIMT, des secrets, du statut contractuel et des validations télécom/légales.
-- PR #2 : CI #48655783242 success, branche non fusionnée; ne pas déployer l'artéfact PR. Run CI #48665126584 sur le commit de réclamation `f7d269f5c4a32fea7f7ec799c4c40fec0366a6c4` était queued au contrôle.
+- CI de la réclamation `f7d269f5c4a32fea7f7ec799c4c40fec0366a6c4` : #48665126584 **success**; API/Web CD #48665746119/#48665746096 **skipped**. CI du commit documentaire `6e2fc353da822c6c0d155b9b297d2a3ef8a944bc` : #48665829759 **queued** au dernier contrôle. PR #2 CI #48655783242 success, non fusionnée; ne pas déployer son artéfact.
 
 **Dernière révision :** 2026-10-14 · Actuellement, **aucun déploiement du dernier SHA n'est démontré**.
 

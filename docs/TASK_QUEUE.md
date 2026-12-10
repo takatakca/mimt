@@ -16,7 +16,7 @@
 | PERF-01 | P2 | **Non mesuré** | Lighthouse/PageSpeed/CrUX avec navigateur autorisé et URLs/accès valides; ne pas inventer un score. |
 
 - Branches anciennes vérifiées : E911 exact-bypass et web04 sont derrière main sans commits uniques; rate-limiter est 44 commits behind avec politique ancienne plus faible; branches web01/AI guard duplicatives du travail porté par PR #2. Aucune branche ancienne fusionnée/cherry-pick.
-- La CI de la réclamation `f7d269f5c4a32fea7f7ec799c4c40fec0366a6c4` (#48665126584) était queued au dernier contrôle; statuer après la conclusion de GitHub.
+- CI de la réclamation `f7d269f5c4a32fea7f7ec799c4c40fec0366a6c4` (#48665126584) **success**; CD Web/API #48665746096/#48665746119 **skipped**. La CI du commit de notes `6e2fc353da822c6c0d155b9b297d2a3ef8a944bc` (#48665829759) était encore queued.
 - Les routes santé/version n'ont pas été confirmées. Erreur DNS du runtime = limite de l'environnement, pas diagnostic de panne.
 
 Mise à jour : 2026-10-14. Marquer une tâche terminée seulement après preuve dans le dépôt ou l'environnement cible. **Continuer les tâches indépendantes lorsqu'un accès extérieur bloque une autre tâche.**
