@@ -1,16 +1,11 @@
 import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join, dirname } from "node:path";
+import { ROUTE_PAIRS, checkAlternates } from "./check-alternates.mjs";
+import { assertNoUnapprovedAiClaims } from "./check-claims.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "out");
-const routes = [
-  ["", "en"], ["forfaits", "en/plans"], ["affaires", "en/business"],
-  ["ia", "en/ai"], ["comparer", "en/compare"], ["app-web", "en/web-app"],
-  ["bientot", "en/coming-soon"], ["9-1-1", "en/9-1-1"], ["aide", "en/help"],
-  ["plaintes", "en/complaints"], ["confidentialite", "en/privacy"],
-  ["conditions", "en/terms"], ["accessibilite", "en/accessibility"],
-  ["contact", "en/contact"],
-];
+const routes = ROUTE_PAIRS;
 
 let checked = 0;
 for (const [fr, en] of routes) {
@@ -48,13 +43,14 @@ for (const [route, notice] of releaseNotices) {
   if (!html.includes(notice)) throw new Error("Missing launch disclaimer on " + (route || "/"));
   if (!html.includes("9-1-1")) throw new Error("Missing emergency information on " + (route || "/"));
 }
-// Provider names and AI spending caps require explicit contract and API
-// enforcement before appearing on the not-yet-launched AI page.
+// Provider, AI spend caps and response-duration claims stay blocked until
+// the owner confirms the contract and production API enforcement.
 for (const route of ["ia", "en/ai"]) {
   const html = readFileSync(join(root, route, "index.html"), "utf8");
-  if (/Anthropic|Claude AI|AI monthly cap/i.test(html)) {
-    throw new Error("Unapproved provider or AI cap promise on " + route);
-  }
+  assertNoUnapprovedAiClaims(html, route);
 }
 console.log("MIMT release disclaimer and emergency-link checks passed.");
 console.log("MIMT static export validated: " + checked + " localized pages.");
+
+const alternateErrors = checkAlternates(root, routes);
+if (alternateErrors.length) throw new Error("Bilingual SEO metadata:\\n" + alternateErrors.join("\\n"));
