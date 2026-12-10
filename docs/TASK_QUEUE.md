@@ -95,8 +95,8 @@ La page [audit complet 2026-12-10](FINALIZATION_AUDIT_2026-12-10.md) fait foi po
 | TEL-01-PROD / DB | P0 | Bloqué accès | Projet Supabase MIMT distinct en région Canada, migrations en ordre, tests réels RLS/rôles, sauvegarde et restauration, secrets au coffre, /readyz. Jamais la base TAKATAK. |
 | WEB-03 / API-DEPLOY | P0 | Bloqué accès | Vérifier hébergeur et document root MIMT, marqueur, clés SSH host pinning, backup et rollback; confirmer SHA déployé et santé avant activation du workflow gated. |
 | TEL-02 / 9-1-1 | P0 | Bloqué Matt/prestataire/juriste | Prestataire de 9-1-1/NG9-1-1, avis et consentement, CRTC/CCTS/taxes et tests autorisés; aucun appel réel 9-1-1. |
-| WEB-SEO-01 | P2 | En branche audit, CI à prouver | Tests canoniques, hreflang réciproques et x-default sur les 28 pages; exécuter PR CI, puis revue SEO live. |
-| AI-CLAIMS-01 | P1 | En branche audit, CI à prouver | Bloquer les promesses Claude/Anthropic, caps d'usage et délai 5 min tant que contrat et enforcement API non prouvés. |
+| WEB-SEO-01 | P2 | PR #2 ouverte, CI verte (#48655394241), non fusionnée | Tests canoniques, hreflang réciproques et x-default sur les 28 pages; fusion seulement après vérification que les gates de production restent fermés; revue SEO live ensuite. |
+| AI-CLAIMS-01 | P1 | PR #2 ouverte, CI verte (#48655394241), non fusionnée | Bloquer les promesses Claude/Anthropic, caps d'usage et délai 5 min tant que contrat et enforcement API non prouvés. |
 | MOBILE-BETA | P1 | Bloqué appareils/comptes | Développement iOS/Android, PushKit/FCM/CallKit/audio, billing natif, AdMob SSV, MMS et tests sur appareils réels; aucun signing/store upload autorisé. |
 | OPS-03B | P1 | Bloqué autre dépôt | Prouver l'idempotence du consommateur TAKATAK avec l'équipe du dépôt maître; aucune modification du dépôt TAKATAK depuis MIMT. |
 | PERF-01 | P2 | Non mesuré | Obtenir Lighthouse/PageSpeed/CrUX avec une session de navigation et des mesures reproductibles avant de déclarer performance ou CWV. |

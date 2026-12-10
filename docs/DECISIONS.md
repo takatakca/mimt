@@ -73,4 +73,4 @@ Les pages publiques observées montrent une offre et un état de lancement diff�
 
 **Cet addendum n'autorise ni ne ratifie les promesses du site live.** Ne pas changer prix, caps, fournisseur, durée, capacité, statut de lancement, paiement ou texte contractuel sans validation Matt et preuve que l'API, le contrat fournisseur, le mécanisme de consentement, la facturation et les limites appliquées correspondent. Pour la parité FR/EN, choisir d'abord un statut de lancement vérifié; ne pas remplacer une version par une autre à l'aveugle.
 
-Les tests automatiques de canoniques/hreflang et de claims IA sont proposés sur la branche d'audit `agent/mimt-finalization-20261210`; aucune mise en production n'est autorisée par ces tests.
+Les tests automatiques de canoniques/hreflang et de claims IA sont sur la branche `agent/mimt-finalization-20261210`, PR #2 ouverte; CI #48655394241 réussie. La PR n'est pas fusionnée. Aucune mise en production n'est autorisée par ces tests; vérifier d'abord l'état actuel des gates CD.

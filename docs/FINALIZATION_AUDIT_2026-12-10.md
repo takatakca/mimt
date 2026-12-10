@@ -9,7 +9,7 @@
 
 **MIMT is not proven 100% finalized or live. Do not represent it as launched.** The public marketing pages are indexable and readable, but the actual app, API, database, telecom connectivity, live release SHA, backups/rollback, and legal/provider readiness were not demonstrated. The public site currently contains divergent FR/EN and site/source statements that must be reconciled before another publication.
 
-No production setting, database, account, secret, payment, signing credential, data record, or external message was changed. The active WEB-02 consent work was not touched.
+No production setting, database, account, secret, payment, signing credential, data record, or external message was changed. The PR is not merged because the connected GitHub interface could not verify the current Actions deployment variables or environments; merging to main would start the gated deployment workflows, so their present skip state must be proven first. The active WEB-02 consent work was not touched.
 
 ## Exact repository and GitHub evidence
 
@@ -70,7 +70,7 @@ The branch adds non-production checks only:
 2. An AI-claim guard blocks unverified provider names (Claude/Anthropic), monthly AI spend-cap claims and five-minute duration promises from the AI pages until contract and API enforcement are confirmed, with six regression tests.
 3. Both unit-test suites are wired into CI, and the static export validates the complete set of page metadata.
 
-These checks are on `agent/mimt-finalization-20261210` at `c25a9cc1329d74172512efbb84475cb4d058398d`; the PR/full CI result is to be recorded separately. They do not rewrite or deploy public copy.
+These checks are on `agent/mimt-finalization-20261210` at PR head `329d87604eed227085babed30b91194861437210`. PR [#2](https://github.com/takatakca/mimt/pull/2) is open; full GitHub Actions CI [#48655394241](https://github.com/takatakca/mimt/actions/runs/48655394241) completed successfully (typecheck, full tests including isolated PostgreSQL concurrency, web build, AI claim tests, static export, canonical/hreflang tests and link checks). Artifact publication was skipped for the pull_request event. PR is not merged. They do not rewrite or deploy public copy.
 
 ## Production blockers
 

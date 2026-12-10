@@ -3,7 +3,7 @@
 Newest first, one line per piece of work. Rule: `AGENTS.md` › Work log rule.
 Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 
-- 2026-12-10 | GPT-6 (MIMT finalization audit) | agent/mimt-finalization-20261210 → PR to be created | active | Identified exact MIMT repository, re-read project handoff/status/queue/deploy/decision/README/API/mobile/web/Supabase notes, verified main dc75a392 and CI/CD run states; audited public FR/EN pages and direct competitors; adding SEO hreflang + unapproved AI-claim CI guardrails without touching active WEB-02 consent work | Next: run full PR CI, append verified live/source/competitor audit to handoff docs; keep Web/API production gates closed pending owner infrastructure/legal evidence
+- 2026-12-10 | GPT-6 (MIMT finalization audit) | agent/mimt-finalization-20261210 → PR #2 | done (code/tests/docs; PR open; production blocked) | Audited exact repo, project notes, public FR/EN, competitor positioning; added 28-page canonical/hreflang checks and unapproved AI-claim guards; PR #2 CI #48655394241 successful; no live deployment or WEB-02 changes | Next: Matt to confirm current offer/release claims and verify closed deploy gates plus authorized MIMT host/DB/secret-manager access before merge/deploy
 
 - 2026-10-16 | GPT-6 (OPS-03 outbox stale lease fencing) | main | done (code/CI; production not deployed) | Added compare-and-swap on leased next_attempt_at for delivery/failure acknowledgements in Postgres + Memory; transport worker only counts confirmed acknowledgements; regression tests for stale lease after reclaim and repository contract; CI #38942191701 passed at 2f4e8c5a | Next: validate webhook event-id dedup in TAKATAK receiver; MIMT API/Web production still gated and skipped
 

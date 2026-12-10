@@ -116,6 +116,6 @@ Voir [l'audit complet du 10 décembre](FINALIZATION_AUDIT_2026-12-10.md). État 
 - Performance/Lighthouse/PageSpeed/Core Web Vitals : aucune mesure numérique fiable obtenue. Ne pas publier de score ou de déclaration de performance.
 - Fongo Mobile/Works et Quo sont documentés comme références concurrentielles dans l'audit; Fongo établit un benchmark gratuit (numéro/appels Canada, et offre entreprise gratuite jusqu'à six postes), Quo un benchmark d'essai de 7 jours, d'AI et de fonctions PBX. Aucun essai ni achat n'a été effectué.
 
-Contrôles ajoutés sur `agent/mimt-finalization-20261210` : tests de canonicals/hreflang pour 28 routes, régressions pour les promesses IA non confirmées; pleine CI de la branche à enregistrer après PR. Aucun déploiement.
+Contrôles ajoutés sur `agent/mimt-finalization-20261210` : tests de canonicals/hreflang pour 28 routes, régressions pour les promesses IA non confirmées; PR [#2](https://github.com/takatakca/mimt/pull/2) ouverte; CI [#48655394241](https://github.com/takatakca/mimt/actions/runs/48655394241) verte, artéfact skipped (PR). Non fusionnée. Aucun déploiement.
 
 **Bloqueurs exigeant Matt :** confirmer la source de vérité commerciale et le statut de lancement; ouvrir l'accès autorisé Coolify/hébergement + Supabase MIMT Canada; mettre les secrets préexistants dans le gestionnaire de secrets (pas dans le chat); confirmer prestataire 9-1-1, CRTC/CCTS, revue Loi 25/conditions/taxes et comptes/testeurs natifs. Garder les gates fermées tant que sauvegarde/restauration, migration/RLS et readiness ne sont pas vérifiées.
