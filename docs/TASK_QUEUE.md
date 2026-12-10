@@ -20,6 +20,8 @@ Mise à jour : 2026-10-14. Marquer une tâche terminée seulement après preuve 
 
 ## Vérification d'exploitation — 10 décembre 2026, 17:08 EST
 
+- Vérification finale de ce lot de notes : commit documentaire `bdaa5c4e94e24fc1ab275c637ca585c3eabee983`, CI #48659784958 **success** (typecheck, tests, PostgreSQL isolé, Web build/export et liens).
+- API/Web CD sur ce SHA : #48660001117 / #48660000920 **skipped**; relances #48659993821 / #48659993659 **skipped**. La CI est verte, mais aucune publication n'a eu lieu.
 - Contrôle de `main` : SHA `dc75a3921bb9483752ab1f2f3aa189822c5a44ff`, CI #38942679092 **success**.
 - API CD #48655971113 et Web CD #48655971149 : **skipped** sur le SHA contrôlé; pas de preuve de SHA en production.
 - Pages marketing FR/EN accessibles à la lecture; version servie, API `/healthz`/`/readyz` et App Web non confirmées. Ne pas interpréter l'indisponibilité du lecteur comme une panne.

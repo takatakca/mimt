@@ -4,6 +4,8 @@ Date : 2026-10-14 · Référentiel : https://github.com/takatakca/mimt · branch
 
 ## Vérification actuelle — 10 décembre 2026, 17:08 EST
 
+- Dernier SHA documentaire sur `main` : `bdaa5c4e94e24fc1ab275c637ca585c3eabee983`; CI #48659784958 **success** (typecheck, tests PostgreSQL isolés, build/export Web, vérifications bilingues et liens).
+- Les CD postérieurs sur ce SHA API #48660001117 et Web #48660000920, ainsi que les relances #48659993821 et #48659993659, sont **skipped**. Le dernier commit reste donc non déployé.
 - `main` contrôlée au SHA `dc75a3921bb9483752ab1f2f3aa189822c5a44ff`; CI #38942679092 **success**.
 - Les déploiements API #48655971113 et Web #48655971149 sur ce SHA sont **skipped**. Aucun SHA livré à `mimt.ca` ou à l'API n'est prouvé.
 - Les pages marketing `mimt.ca/` (FR) et `mimt.ca/en/` (EN) sont lisibles. `/deploy-version.txt`, `api.mimt.ca/healthz`, `api.mimt.ca/readyz` et `app.mimt.ca/` n'ont pas été confirmés par le lecteur disponible; cela ne prouve pas qu'ils sont en panne.

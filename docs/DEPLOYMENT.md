@@ -4,6 +4,8 @@
 
 ## Vérification d'exploitation — 10 décembre 2026, 17:08 EST
 
+- Contrôle final des notes : SHA documentaire `bdaa5c4e94e24fc1ab275c637ca585c3eabee983`; CI #48659784958 **success**, comprenant typecheck, tests/PostgreSQL isolé, build/export Web et liens.
+- Les CD Web #48660000920 et API #48660001117 sont **skipped** sur ce SHA; relances #48659993659 et #48659993821 également **skipped**. Il n'existe toujours aucune preuve du SHA servi en production.
 - SHA `main` contrôlé : `dc75a3921bb9483752ab1f2f3aa189822c5a44ff`; CI #38942679092 **success**.
 - API CD #48655971113 et Web CD #48655971149 : jobs terminés avec conclusion **skipped** sur ce SHA. Ne pas déclarer ce commit livré.
 - Les pages marketing FR/EN sont lisibles; le lecteur disponible ne confirme pas `https://mimt.ca/deploy-version.txt`, `https://api.mimt.ca/healthz`, `https://api.mimt.ca/readyz` ni `https://app.mimt.ca/`. Cela ne permet de conclure ni à une panne ni à une disponibilité fonctionnelle.

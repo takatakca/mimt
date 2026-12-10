@@ -1,5 +1,14 @@
 # MIMT — Relève automatique d'agent
 
+## Confirmation après mise à jour des notes — 10 décembre 2026
+
+- Le dernier commit documentaire observé sur `main` avant cette confirmation est `bdaa5c4e94e24fc1ab275c637ca585c3eabee983`; CI #48659784958 **success** (typecheck, tests dont PostgreSQL isolé, build Web, export bilingue et vérificateur de liens).
+- Les CD API #48660001117 et Web #48660000920 sur ce SHA sont **skipped**. Les relances CD #48659993821 et #48659993659 sont également **skipped**. Aucun SHA déployé n'est prouvé.
+- PR parallèle #2 demeure ouverte/non fusionnée, head `b7a1916765f71a6ca1bcb37e90d61fe043a1c834`, CI #48655783242 **success**. Son périmètre reste réservé à l'autre fil; WEB-02 reste également hors périmètre.
+- **Conclusion :** notes et CI dépôt vérifiées; statut LIVE demeure non établi. Conserver les blocages et la prochaine action décrits ci-dessous.
+
+---
+
 ## Contrôle d'exploitation complémentaire — 10 décembre 2026, 17:08 EST
 
 - **Périmètre :** contrôle read-only distinct du travail de la PR #2 et de WEB-02. Dépôt exact `takatakca/mimt`; branche `main` observée à `dc75a3921bb9483752ab1f2f3aa189822c5a44ff`. CI main #38942679092 : **success**.
