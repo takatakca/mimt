@@ -1,5 +1,17 @@
 # MIMT — Relève automatique d'agent
 
+## Contrôle d'exploitation complémentaire — 10 décembre 2026, 17:08 EST
+
+- **Périmètre :** contrôle read-only distinct du travail de la PR #2 et de WEB-02. Dépôt exact `takatakca/mimt`; branche `main` observée à `dc75a3921bb9483752ab1f2f3aa189822c5a44ff`. CI main #38942679092 : **success**.
+- **Déploiement :** les derniers jobs API #48655971113 et Web #48655971149, tous deux sur le SHA ci-dessus, sont **skipped**. Aucun déploiement de ce SHA n'est démontré.
+- **Travail parallèle :** PR #2 `test(web): enforce bilingual SEO and AI claim guardrails`, branche `agent/mimt-finalization-20261210`, head `b7a1916765f71a6ca1bcb37e90d61fe043a1c834`, état open / mergeable / non merged; CI #48655783242 **success**. Ses fichiers/sa branche ne sont pas modifiés ici. Le travail WEB-02 et ses fichiers de consentement restent réservés à l'autre agent.
+- **Contrôle public effectué le 10 décembre :** les pages marketing FR `https://mimt.ca/` et EN `https://mimt.ca/en/` sont lisibles. Le lecteur n'a pas confirmé `/deploy-version.txt`, `api.mimt.ca/healthz`, `api.mimt.ca/readyz` ni `app.mimt.ca/`. Cette limite de lecture n'est pas une preuve de panne; elle signifie que SHA servi, API, App Web et parcours télécom LIVE demeurent **non vérifiés**.
+- **Blocages exacts :** décision Matt sur la source de vérité commerciale et le statut d'offre; accès autorisé à l'hébergement/docroot et au gestionnaire de secrets; base PostgreSQL/Supabase MIMT distincte en région Canada; migrations, RLS, sauvegarde/restauration; validation du fournisseur 9-1-1, des obligations CRTC/CCTS et des documents Loi 25/conditions; comptes et appareils de test natifs. Aucun projet d'un autre produit ne doit être réutilisé.
+- **Connecteurs :** aucun connecteur Google Drive disponible dans cette session; les notes de continuité sont mises à jour dans GitHub seulement.
+- **Prochaine action exacte :** obtenir la décision produit et les accès explicitement autorisés; ensuite vérifier la bonne base MIMT, migrations/RLS, backups/restauration et secrets dans le coffre avant tout déploiement gated. Garder les workflows fermés jusqu'à preuve; ne jamais tester en composant le 9-1-1. Aucun achat, paiement, appel, changement de secrets ou déploiement n'a été effectué.
+
+---
+
 ## Relève du 16 octobre 2026 — OPS-03 : empêcher les acquittements périmés des webhooks TAKATAK
 
 - **Dépôt / branche :** `takatakca/mimt`, `main`. HEAD à l'entrée `855aa1700bebb3f428993d6430768bc1b326d584` (CI [#38883358108](https://github.com/takatakca/mimt/actions/runs/38883358108) réussie). Vérification des 12 derniers commits, branches, workflows, PR/issues : aucune PR ni issue ouverte. `WEB-02` consentement demeure `active` chez un autre agent dans `WORKLOG.md` ; ses fichiers n'ont pas été touchés.
