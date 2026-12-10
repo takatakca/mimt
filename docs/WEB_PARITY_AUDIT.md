@@ -46,3 +46,16 @@ Les pages publiques /en/, /en/ai/, /en/compare/ et /en/web-app/ ont pu être ré
 ## Contrôle HTML EN/FR — 14 octobre 2026
 
 Sur la branche `agent/web04-link-attributes-20261014-3`, le contrôle de liens ignore désormais `data-href` comme lien et `data-id` comme ancre. Trois nouveaux tests, suite Node locale 7/7. Cela ne prouve pas la parité visuelle EN en production. Revue éditoriale, juridique et validation des fonctions requises avant tout déploiement.
+
+## Nouvelle vérification du site public — 10 décembre 2026
+
+Les observations, les liens et le benchmark concurrentiel sont conservés dans [FINALIZATION_AUDIT_2026-12-10.md](FINALIZATION_AUDIT_2026-12-10.md). Les principaux écarts observés :
+
+1. `/forfaits/` et `/en/plans/` affichent Free sans numéro et uniquement app-à-app, Essentiel à 12,99 $, Premium à 29,99 $, avec des allocations 60/120/150 et 200/300/400 (MMS et transcription détaillés). `/comparer/` affiche encore Free 30 minutes sortantes + 50 textos et Premium à 19,99 $. La source partagée dans GitHub reste Premium 19,99 $ et Free 30 minutes/50 SMS sortants PSTN. Les offres ne sont pas alignées entre toutes les pages ni avec la source de plans.
+2. `/ia/` et `/en/ai/` nomment Claude/Anthropic, affichent un délai de 5 min et des caps IA; le code `AiPage.tsx` dit pourtant que fournisseur/caps ne sont pas confirmés. Ces claims doivent attendre contrats, consentement, limites API/facturation et validation juridique.
+3. `/app-web/` FR dit que le service est en préparation; `/en/web-app/` EN décrit une connexion TAKATAK/SMS, appels browser et synchronisation. Le composant source reste explicitement pré-lancement.
+4. `/en/` dit que le service est activé après paiement et présente la recherche de numéro; le source de la page d'accueil du dépôt est « Coming soon » et une liste d'attente. `/affaires/` et `/en/business/` vendent un setup en 5 minutes mais l'API/DB/VoIP de production n'a pas été prouvée.
+5. Les sources de pageMeta/sitemap définissent déjà les canonical/hreflang. Les tests source vérifient désormais (sur la branche d'audit) les 14 paires FR/EN, les canonical et les valeurs `x-default`; la pleine CI doit encore réussir sur PR.
+6. Aucune mesure PageSpeed/Lighthouse/CrUX ni vérification visuelle réelle sur appareil n'a été obtenue. Ne pas attribuer de score. Les erreurs DNS de l'environnement et les limites du lecteur web ne démontrent pas une panne du serveur.
+
+Ne pas synchroniser ni publier la version GitHub avant la décision Matt sur l'offre de référence et une revue FR/EN des pages, et avant backup/rollback/host marker et vérification du SHA. Le travail WEB-02 actif reste hors de portée.

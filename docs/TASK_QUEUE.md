@@ -83,3 +83,22 @@ Mise à jour : 2026-10-14. Marquer une tâche terminée seulement après preuve 
 - **OPS-03A — fait côté code / CI :** contrôle d'appartenance au bail au moment des acquittements des événements sortants TAKATAK, SQL `UPDATE ... WHERE next_attempt_at = expectedLeaseUntil RETURNING id`, équivalent en mémoire. Les vieux travailleurs ne peuvent plus écraser les résultats du nouveau bail. Tests de reprise et concurrence en PostgreSQL 16 + contrat commun; commit `2f4e8c5a`, CI `38942191701` verte.
 - **OPS-03B — pas encore homologué :** vérifier l'idempotence du consommateur webhook TAKATAK par `id`, y compris succès réseau suivi d'un crash et rejeu; se coordonner avec l'équipe du dépôt maître, sans modifier ses règles d'identité.
 - **Infra/CD :** `MIMT_WEB_DEPLOY_ENABLED`, `MIMT_API_DEPLOY_ENABLED` et revues obligatoires restent non activés; aucune preuve de publication de ce SHA ni de projet DB MIMT indépendant.
+
+## File de travail actualisée — 10 décembre 2026
+
+La page [audit complet 2026-12-10](FINALIZATION_AUDIT_2026-12-10.md) fait foi pour les observations web et le benchmark. Les priorités restantes sont :
+
+| ID | Priorité | État | Travail / critère de sortie |
+| --- | --- | --- | --- |
+| LIVE-01 — source de vérité commerciale | P0 | Bloqué Matt | Confirmer plans/prix/caps, Free (numéro ou app-à-app), disponibilité mobile/Web/Affaires, fournisseur IA, caps IA et calendrier; vérifier contrats/API/billing avant de modifier copie ou plans. |
+| LIVE-02 — parité publique FR/EN | P0 | Bloqué après LIVE-01 | Harmoniser /forfaits, /comparer, /ia, /app-web et pages /en correspondantes; vérifier parcours de demande/réservation, mais ne pas pousser de publicité de service non prouvé. |
+| TEL-01-PROD / DB | P0 | Bloqué accès | Projet Supabase MIMT distinct en région Canada, migrations en ordre, tests réels RLS/rôles, sauvegarde et restauration, secrets au coffre, /readyz. Jamais la base TAKATAK. |
+| WEB-03 / API-DEPLOY | P0 | Bloqué accès | Vérifier hébergeur et document root MIMT, marqueur, clés SSH host pinning, backup et rollback; confirmer SHA déployé et santé avant activation du workflow gated. |
+| TEL-02 / 9-1-1 | P0 | Bloqué Matt/prestataire/juriste | Prestataire de 9-1-1/NG9-1-1, avis et consentement, CRTC/CCTS/taxes et tests autorisés; aucun appel réel 9-1-1. |
+| WEB-SEO-01 | P2 | En branche audit, CI à prouver | Tests canoniques, hreflang réciproques et x-default sur les 28 pages; exécuter PR CI, puis revue SEO live. |
+| AI-CLAIMS-01 | P1 | En branche audit, CI à prouver | Bloquer les promesses Claude/Anthropic, caps d'usage et délai 5 min tant que contrat et enforcement API non prouvés. |
+| MOBILE-BETA | P1 | Bloqué appareils/comptes | Développement iOS/Android, PushKit/FCM/CallKit/audio, billing natif, AdMob SSV, MMS et tests sur appareils réels; aucun signing/store upload autorisé. |
+| OPS-03B | P1 | Bloqué autre dépôt | Prouver l'idempotence du consommateur TAKATAK avec l'équipe du dépôt maître; aucune modification du dépôt TAKATAK depuis MIMT. |
+| PERF-01 | P2 | Non mesuré | Obtenir Lighthouse/PageSpeed/CrUX avec une session de navigation et des mesures reproductibles avant de déclarer performance ou CWV. |
+
+Le travail WEB-02 marqué `active` dans WORKLOG reste réservé à l'autre agent; ne pas éditer ses fichiers de consentement ni ses preuves. Aucune mise en production ne doit être activée par simple green CI.
