@@ -18,6 +18,15 @@ Mise à jour : 2026-10-14. Marquer une tâche terminée seulement après preuve 
 | P2 | WEB-04 | QA approfondie | Parcours FR/EN, clavier, contraste, SEO, formulaire, mobile, régressions légales et E2E | Production/staging disponibles |
 | P2 | LAUNCH-01 | Mise en service et validation finale | Vérification externe, légal, 9-1-1, CI, API, appels, transactions, preuves archivées | Tous les P0 et P1 |
 
+## Vérification d'exploitation — 10 décembre 2026, 17:08 EST
+
+- Contrôle de `main` : SHA `dc75a3921bb9483752ab1f2f3aa189822c5a44ff`, CI #38942679092 **success**.
+- API CD #48655971113 et Web CD #48655971149 : **skipped** sur le SHA contrôlé; pas de preuve de SHA en production.
+- Pages marketing FR/EN accessibles à la lecture; version servie, API `/healthz`/`/readyz` et App Web non confirmées. Ne pas interpréter l'indisponibilité du lecteur comme une panne.
+- PR parallèle #2 : head `b7a1916765f71a6ca1bcb37e90d61fe043a1c834`, CI #48655783242 success, PR ouverte/non fusionnée. Cette tâche est réservée à l'autre fil. WEB-02 et les fichiers de consentement sont également hors périmètre.
+- **Reste exécutable sans accès externe :** contrôles statiques et revue de code indépendante uniquement; ne pas modifier les fichiers appartenant aux tâches parallèles. La synchronisation/déploiement est interdite tant que la source de vérité commerciale, le docroot, la base MIMT Canada, les secrets, les sauvegardes/restaurations et validations télécom/légales ne sont pas confirmés.
+- **Prochaine action bloquée :** obtenir la décision Matt et les accès autorisés; aucun projet Supabase d'un autre produit, aucun secret à transmettre dans le chat, aucun test d'appel 9-1-1.
+
 ## Réalisé côté dépôt
 
 - 2026-10-14 : `WEB-BASE` — 28 routes FR/EN, validation de l'export et artéfact GitHub CI.
