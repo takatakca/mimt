@@ -46,3 +46,21 @@ Les pages publiques /en/, /en/ai/, /en/compare/ et /en/web-app/ ont pu être ré
 ## Contrôle HTML EN/FR — 14 octobre 2026
 
 Sur la branche `agent/web04-link-attributes-20261014-3`, le contrôle de liens ignore désormais `data-href` comme lien et `data-id` comme ancre. Trois nouveaux tests, suite Node locale 7/7. Cela ne prouve pas la parité visuelle EN en production. Revue éditoriale, juridique et validation des fonctions requises avant tout déploiement.
+
+## Re-vérification du site FR et des endpoints — 10 décembre 2026
+
+Le lecteur Web a retourné aujourd'hui le contenu FR de `https://mimt.ca/` et `https://mimt.ca/comparer/`. Les URL `https://mimt.ca/en/`, `/forfaits/`, `/ia/`, `/app-web/` et les endpoints version/santé ne sont pas récupérables par ce lecteur. `app.mimt.ca` renvoie uniquement un titre « MIMT Web » sans texte. Des requêtes HTTPS directes depuis le runtime ont échoué sur la résolution DNS des trois hôtes. **Ne pas conclure à une panne publique; le SHA servi et l'état de l'API restent non vérifiés.**
+
+| Domaine | Public FR observé le 10 décembre | Source GitHub `main` | Écart et décision |
+| --- | --- | --- | --- |
+| Accueil / lancement | Numéro canadien à partir de 12,99 $, sélection de numéro, activation « dès paiement », CTA vers l'app Web | `HomePage.tsx` : badge « Bientôt », liste d'attente, tarifs proposés | Écart de statut et de funnel; owner doit confirmer le lancement avant réconciliation. |
+| Forfaits | Free 120 min entre applications, Essentiel 12,99 $, Premium 29,99 $, caps montrés sur l'accueil | `packages/shared/src/plans.ts` : Free 30 min PSTN/50 SMS, Premium 19,99 $; `PlansPage/PlanCard` alimentés par cette source | Écart substantiel d'offre/prix/caps; ne pas modifier sans approbation de Matt et preuve de facturation/transporteur. |
+| Comparateur | Free 120 min app↔app, Premium 29,99 $, Affaires dès 34,99 $/ligne; données Canada/Loi 25 mentionnées | `ComparePage.tsx` : Free 30 min/50 SMS, Premium 19,99 $, base Canada prévue/transferts à évaluer | Source live et main divergent; résidence et Loi 25 ne sont pas vérifiées ici. |
+| IA | La page d'accueil inclut une démo et nomme Claude/Anthropic; consentement annoncé | `AiPage.tsx` : fournisseur et conditions non confirmés, fonctions pas encore disponibles | Aucune preuve de contrat, d'enforcement serveur, de caps ou de test consentement en production. |
+| App Web | CTA de l'accueil vers `app.mimt.ca`; FAQ indique également que l'app est « en préparation » | `WebAppPage.tsx` : « pas encore ouvertes au public » | Crawl `app.mimt.ca` sans contenu textuel; aucune connexion/appel/SMS live vérifié. |
+| FR/EN | `/en/` non récupérable dans le lecteur lors de cette reprise | 14 paires définies dans source; PR #2 ajoute tests canonical/hreflang | Parité EN et inspection visuelle non confirmées. |
+
+**Actions sûres déjà exécutées :** relecture des notes et des workflows; vérification des branches; retentative de la version servie, `/healthz`, `/readyz`, App Web; comparaison page publique/source; aucun secret, compte, DB ou service tiers modifié. Les workflows CD Web/API du dernier SHA certifié restent `skipped`.
+
+**Suite :** faire confirmer par Matt l'offre officielle et le statut de lancement, puis effectuer la revue en staging, backup/restore, migration/RLS, E2E, et seulement ensuite ouvrir les gates et vérifier le SHA servi. Ne pas toucher aux champs consentement WEB-02 ni à la PR #2 parallèle.
+

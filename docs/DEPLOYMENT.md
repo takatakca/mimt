@@ -1,5 +1,15 @@
 # MIMT — Runbook de publication
 
+## Re-vérification LIVE — 10 décembre 2026
+
+- Dernier SHA contrôlé avant cette reprise : `91e2028ef473ca73c936c70e04a867e58542324a`; CI #48660165432 **success**.
+- CD Web #48660396177 et API #48660396273 : **skipped**. Pas de déploiement de ce SHA.
+- Vérification Web : `mimt.ca/` et `mimt.ca/comparer/` retournent du texte FR via crawl actuel; `app.mimt.ca` retourne seulement le titre, sans contenu. `mimt.ca/en/`, `mimt.ca/deploy-version.txt`, `api.mimt.ca/healthz`, `api.mimt.ca/readyz` ne sont pas récupérables par le lecteur Web.
+- Vérification HTTPS directe depuis le runtime : `curl: (6) Could not resolve host` pour `mimt.ca`, `api.mimt.ca`, `app.mimt.ca`. Il s'agit d'une limite DNS/réseau de cet environnement; aucune conclusion de panne publique n'en découle.
+- Le site FR public présente Free 120 minutes app↔app, Essentiel 12,99 $, Premium 29,99 $ et activation au paiement. Le code versionné main affiche encore Free 30 min/50 SMS et Premium 19,99 $, et maintient le site en pré-lancement. Les affirmations publiques relatives au fournisseur IA et à l'état de l'App Web diffèrent également des sources du dépôt. **Ne pas publier le build main pour écraser le site public avant décision produit écrite et revue de parité visuelle FR/EN.**
+- `MIMT_WEB_DEPLOY_ENABLED`, `MIMT_WEB_PARITY_REVIEWED` et `MIMT_API_DEPLOY_ENABLED` doivent rester inactifs jusqu'à vérification autorisée du bon docroot, du marqueur, de la sauvegarde/restauration, du projet DB MIMT, des secrets, du statut contractuel et des validations télécom/légales.
+- PR #2 : CI #48655783242 success, branche non fusionnée; ne pas déployer l'artéfact PR. Run CI #48665126584 sur le commit de réclamation `f7d269f5c4a32fea7f7ec799c4c40fec0366a6c4` était queued au contrôle.
+
 **Dernière révision :** 2026-10-14 · Actuellement, **aucun déploiement du dernier SHA n'est démontré**.
 
 ## Vérification d'exploitation — 10 décembre 2026, 17:08 EST

@@ -66,3 +66,10 @@ Les quotas partagés PostgreSQL conservés sous HMAC ne sont supprimés que lors
 ## D-20 — Rejet des acquittements par travailleurs à bail périmé (16 octobre 2026)
 
 Une réservation `takatak_outbox` n'accorde le droit d'acquitter ou de modifier les tentatives qu'au détenteur de la valeur exacte de `next_attempt_at` retournée par `claimDueOutbox`. PostgreSQL compare la valeur dans le `WHERE` de l'`UPDATE`; la mémoire suit la même règle. Cette protection ne remplace pas la déduplication `id` par le destinataire TAKATAK, nécessaire après une retransmission réseau. Aucune migration; CI `38942191701` réussie. Aucun chemin 9-1-1 affecté.
+
+## D-21 — Contrôle de la source de vérité et des affirmations publiques — 10 décembre 2026
+
+Le crawl public FR du 10 décembre montre Free à 120 minutes app-à-app, Essentiel à 12,99 $ et Premium à 29,99 $, avec activation « dès paiement ». Le même site indique ailleurs que l'offre et les prix sont proposés et confirmés avant inscription payante, et que l'App Web est encore en préparation. La page publique mentionne Claude/Anthropic, tandis que `AiPage.tsx` garde le fournisseur et les conditions non confirmés. Le comparateur live décrit les plans actuels différents de `PLANS` dans `packages/shared/src/plans.ts` (Free 30 min/50 SMS et Premium 19,99 $).
+
+**Décision conservatoire :** un crawl public ne constitue pas une approbation commerciale, contractuelle ou de conformité. Ne pas modifier les prix, caps, disponibilité, parcours de paiement, statut de l'App Web ou fournisseur IA dans le code avant validation écrite de Matt et preuves contractuelles/API. Ne pas écraser le site live avec l'export main, ni activer les CD avant vérification des accès, du docroot, du backup/rollback, de la base MIMT Canada, des migrations/RLS et du fournisseur 9-1-1. La copie publique sur la résidence des données (base Canada / Loi 25) doit être vérifiée sur l'environnement réel avant de rester une promesse ferme.
+

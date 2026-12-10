@@ -1,5 +1,15 @@
 # MIMT — État vérifié du projet
 
+## Re-vérification LIVE actuelle — 10 décembre 2026
+
+- **Dépôt :** `takatakca/mimt`, `main` au départ de la reprise `91e2028ef473ca73c936c70e04a867e58542324a`; CI #48660165432 **success**. CD Web #48660396177 et API #48660396273 **skipped** sur ce SHA.
+- **Endpoint checks :** lecteur Web incapable de confirmer `mimt.ca/deploy-version.txt`, `api.mimt.ca/healthz`, `api.mimt.ca/readyz`, `app.mimt.ca/` et `mimt.ca/en/`. Requêtes HTTPS du runtime : erreur de résolution DNS pour les trois hôtes `mimt.ca`, `api.mimt.ca`, `app.mimt.ca`. Ce résultat n'est pas une preuve de panne publique. Le lecteur Web a cependant retourné le contenu marketing FR de `mimt.ca/` et `mimt.ca/comparer/`; le crawl de `app.mimt.ca` ne renvoie qu'un titre sans contenu.
+- **Divergence source/live :** le FR public affiche Free 120 minutes app-à-app, Essentiel 12,99 $ et Premium 29,99 $, avec « activé dès paiement ». `packages/shared/src/plans.ts` et `ComparePage.tsx` dans main indiquent encore Free 30 min/50 SMS et Premium 19,99 $. `HomePage.tsx` affiche « Bientôt »/liste d'attente et `WebAppPage.tsx` affirme que l'accès public n'est pas ouvert. La page live affiche aussi Claude/Anthropic tandis que `AiPage.tsx` indique fournisseur/conditions non confirmés. Le texte public se contredit également sur disponibilité immédiate vs prix proposés à confirmer avant paiement, et sur l'état de l'App Web. Aucune modification commerciale n'est approuvée.
+- **PR parallèle :** PR #2 toujours ouverte/non fusionnée/clean; head `b7a1916765f71a6ca1bcb37e90d61fe043a1c834`, CI #48655783242 success. Son périmètre et WEB-02 restent protégés.
+- **CI de reprise :** le commit de réclamation `f7d269f5c4a32fea7f7ec799c4c40fec0366a6c4`, run #48665126584, était **queued** lors de l'inspection; consulter le résultat final avant de le déclarer vert.
+- **Statut : NON finalisé / LIVE non vérifié.** Pas de SHA servi exact, pas de santé API prête, pas d'E2E télécom/9-1-1, pas de DB/MIMT Canada/RLS/backup vérifiés.
+- **Connecteurs :** Google Drive désactivé par admin; Supabase pas installé/lié; aucun accès Coolify/credentials fournisseur exposé. Notes de continuité stockées dans GitHub.
+
 Date : 2026-10-14 · Référentiel : https://github.com/takatakca/mimt · branche de publication : `main`.
 
 ## Vérification actuelle — 10 décembre 2026, 17:08 EST

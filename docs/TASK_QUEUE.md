@@ -1,5 +1,24 @@
 # MIMT — File de travail priorisée
 
+## Reprise de finalisation — état réel au 10 décembre 2026
+
+| ID | Priorité | État courant | Prochain critère observable |
+| --- | --- | --- | --- |
+| LIVE-01 — source de vérité produit | P0 | **Bloqué Matt** | Confirmer l'offre officielle : gratuit 120 min app↔app ou 30 min PSTN/50 SMS; prix Essentiel/Premium/Affaires; statut « disponible » vs pré-lancement; conditions de paiement et transfert. Le site FR et main divergent. |
+| WEB-01 — parité FR/EN live ↔ main | P0 | **Audit FR actualisé; EN non vérifié; approbation propriétaire requise** | Une fois LIVE-01 approuvé, harmoniser homepage/forfaits/comparer/IA/App Web/FAQ en FR+EN, revoir les claims d'activation, taxes, stockage Canada et fournisseur. Préserver une sauvegarde et staging avant publication. |
+| WEB-02 — collecte de leads/consentement | P0 | **Réservé à l'autre agent** | Ne pas modifier les fichiers WEB-02 ni les preuves de consentement. |
+| WEB-03 / TEL-00 — publication Web/API | P0 | **Bloqué accès/owner** | Hébergement/docroot MIMT vérifié, marqueur, secrets SSH/Coolify dans coffre, backup/rollback, base MIMT dédiée Canada et readiness; gates CD restent fermés. |
+| TEL-01 / SECURITY-01 — DB/RLS | P0 | **Bloqué accès** | Projet PostgreSQL/Supabase MIMT indépendant, migrations complètes, tests multi-rôles, backup/restore, `/readyz` réel. Ne pas réutiliser TAKATAK. |
+| TEL-02 / 9-1-1 / légal | P0 | **Bloqué Matt/prestataire/juriste** | Prestataire, avis, tests autorisés (933 uniquement suivant méthode opérateur), conformité CRTC/CCTS/Loi 25/taxes. Ne jamais composer 9-1-1 pour tester. |
+| AI-CLAIMS-01 / WEB-SEO-01 | P1 | **PR #2 ouverte, CI #48655783242 success** | Revue/merge par le propriétaire du travail parallèle; ne pas modifier sa branche ni dupliquer ses tests. |
+| MOBILE-BETA | P1 | **Bloqué appareils/comptes** | Build natif signé et test sur appareils réels, comptes Apple/Google et VoIP/Push; pas de signing/store upload effectué. |
+| OPS-03B | P1 | **Autre dépôt** | Vérifier déduplication idempotente côté TAKATAK avec l'équipe propriétaire; ne pas modifier le dépôt TAKATAK. |
+| PERF-01 | P2 | **Non mesuré** | Lighthouse/PageSpeed/CrUX avec navigateur autorisé et URLs/accès valides; ne pas inventer un score. |
+
+- Branches anciennes vérifiées : E911 exact-bypass et web04 sont derrière main sans commits uniques; rate-limiter est 44 commits behind avec politique ancienne plus faible; branches web01/AI guard duplicatives du travail porté par PR #2. Aucune branche ancienne fusionnée/cherry-pick.
+- La CI de la réclamation `f7d269f5c4a32fea7f7ec799c4c40fec0366a6c4` (#48665126584) était queued au dernier contrôle; statuer après la conclusion de GitHub.
+- Les routes santé/version n'ont pas été confirmées. Erreur DNS du runtime = limite de l'environnement, pas diagnostic de panne.
+
 Mise à jour : 2026-10-14. Marquer une tâche terminée seulement après preuve dans le dépôt ou l'environnement cible. **Continuer les tâches indépendantes lorsqu'un accès extérieur bloque une autre tâche.**
 
 | Priorité | ID | Tâche | Critère observable | Bloqué par |
