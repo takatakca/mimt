@@ -1,5 +1,6 @@
 # Work log
 
+- 2026-12-10 | GPT-6 (MIMT live/ops reconciliation) | main → direct docs-only verification | done (read-only verification; production blocked) | Main code SHA `dc75a3921bb9483752ab1f2f3aa189822c5a44ff`, CI #38942679092 success; newest API/Web CD runs #48655971113/#48655971149 skipped; parallel PR #2 remains open at `b7a1916765f71a6ca1bcb37e90d61fe043a1c834`, CI #48655783242 success; FR/EN marketing pages crawled today, but deploy-version/API health/app availability not proven | Next: obtain Matt's product/source-of-truth decision and authorized MIMT hosting/DB access; leave PR #2 and WEB-02 scope to parallel work
 Newest first, one line per piece of work. Rule: `AGENTS.md` › Work log rule.
 Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 
