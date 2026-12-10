@@ -2,6 +2,15 @@
 
 **Dernière révision :** 2026-10-14 · Actuellement, **aucun déploiement du dernier SHA n'est démontré**.
 
+## Vérification d'exploitation — 10 décembre 2026, 17:08 EST
+
+- SHA `main` contrôlé : `dc75a3921bb9483752ab1f2f3aa189822c5a44ff`; CI #38942679092 **success**.
+- API CD #48655971113 et Web CD #48655971149 : jobs terminés avec conclusion **skipped** sur ce SHA. Ne pas déclarer ce commit livré.
+- Les pages marketing FR/EN sont lisibles; le lecteur disponible ne confirme pas `https://mimt.ca/deploy-version.txt`, `https://api.mimt.ca/healthz`, `https://api.mimt.ca/readyz` ni `https://app.mimt.ca/`. Cela ne permet de conclure ni à une panne ni à une disponibilité fonctionnelle.
+- PR #2 CI #48655783242 success (head `b7a1916765f71a6ca1bcb37e90d61fe043a1c834`), PR non fusionnée et artefact de publication sauté sur événement pull_request. Ne pas déployer cette branche ni toucher à son périmètre.
+- **Gates à garder fermés :** absence de preuve d'un docroot/serveur MIMT autorisé, d'une base Supabase/PostgreSQL MIMT indépendante en région Canada, des migrations et politiques RLS réelles, de la sauvegarde/restauration, des secrets Coolify/Twilio/Stripe au coffre, des validations CRTC/CCTS/Loi 25 et du fournisseur 9-1-1. Aucun autre projet client ne peut servir de base de substitution.
+- Prochaine étape : Matt confirme l'offre et fournit, via systèmes approuvés, les accès/identifiants nécessaires; ensuite seulement établir backup + rollback, appliquer et vérifier les migrations, puis faire un déploiement contrôlé et vérifier le SHA servi. Ne jamais appeler le 9-1-1 pour un test. Aucun achat ni paiement.
+
 ## A. Site Web statique : GitHub → CI → artéfact → hébergement
 
 - Source : `apps/web/`, Node 22, pnpm 10, Next.js export statique.
