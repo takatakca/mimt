@@ -2,6 +2,15 @@
 
 Date : 2026-10-14 · Référentiel : https://github.com/takatakca/mimt · branche de publication : `main`.
 
+## Vérification actuelle — 10 décembre 2026, 17:08 EST
+
+- `main` contrôlée au SHA `dc75a3921bb9483752ab1f2f3aa189822c5a44ff`; CI #38942679092 **success**.
+- Les déploiements API #48655971113 et Web #48655971149 sur ce SHA sont **skipped**. Aucun SHA livré à `mimt.ca` ou à l'API n'est prouvé.
+- Les pages marketing `mimt.ca/` (FR) et `mimt.ca/en/` (EN) sont lisibles. `/deploy-version.txt`, `api.mimt.ca/healthz`, `api.mimt.ca/readyz` et `app.mimt.ca/` n'ont pas été confirmés par le lecteur disponible; cela ne prouve pas qu'ils sont en panne.
+- PR parallèle #2 est ouverte/non fusionnée; son CI #48655783242 est **success** au head `b7a1916765f71a6ca1bcb37e90d61fe043a1c834`. Ne pas modifier cette branche ni empiéter sur WEB-02.
+- **Statut global : NON finalisé / LIVE non vérifié.** Le succès CI prouve le code contrôlé, pas la disponibilité API/téléphonie ni l'état livré.
+- Blocages : décision propriétaire sur l'offre et les claims; accès à l'hébergement et à la base MIMT dédiée Canada; secrets dans un coffre autorisé; migrations/RLS/sauvegardes/restauration; validations télécom, juridique et 9-1-1. Aucun accès Google Drive disponible ici; la continuité est consignée dans GitHub.
+
 ## Règle d'état
 
 Un commit dans GitHub n'est **pas** une preuve de déploiement. Les états « code implémenté », « CI vérifiée » et « service confirmé en production » restent distincts. Pour chaque changement, consulter GitHub Actions et les URL du service.
