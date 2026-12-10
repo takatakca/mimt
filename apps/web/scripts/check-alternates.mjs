@@ -15,16 +15,16 @@ const BASE = "https://mimt.ca/";
 
 function attributes(tag) {
   const result = new Map();
-  for (const match of tag.matchAll(/(?:^|\\s)([a-z][\\w:-]*)\\s*=\\s*(?:"([^"]*)"|'([^']*)')/gi)) {
+  for (const match of tag.matchAll(/(?:^|\s)([a-z][\w:-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
     result.set(match[1].toLowerCase(), match[2] ?? match[3]);
   }
   return result;
 }
 
 function headLinks(html) {
-  const head = html.match(/<head(?:\\s[^>]*)?>([\\s\\S]*?)<\\/head\\s*>/i)?.[1];
+  const head = html.match(/<head(?:\s[^>]*)?>([\s\S]*?)<\/head\s*>/i)?.[1];
   if (head === undefined) return null;
-  return [...head.matchAll(/<link(?=[\\s/>])[^>]*>/gi)].map((match) => attributes(match[0]));
+  return [...head.matchAll(/<link(?=[\s/>])[^>]*>/gi)].map((match) => attributes(match[0]));
 }
 
 /** Ensure both languages publish reciprocal canonical and hreflang metadata. */
@@ -48,11 +48,11 @@ export function checkAlternates(root, pairs = ROUTE_PAIRS) {
         errors.push(label + ": missing HTML head");
         continue;
       }
-      const canonicals = links.filter((attrs) => (attrs.get("rel") ?? "").toLowerCase().split(/\\s+/).includes("canonical"));
+      const canonicals = links.filter((attrs) => (attrs.get("rel") ?? "").toLowerCase().split(/\s+/).includes("canonical"));
       if (canonicals.length !== 1 || canonicals[0].get("href") !== expected.get(locale)) {
         errors.push(label + ": invalid or duplicate canonical");
       }
-      const alternates = links.filter((attrs) => (attrs.get("rel") ?? "").toLowerCase().split(/\\s+/).includes("alternate") && attrs.has("hreflang"));
+      const alternates = links.filter((attrs) => (attrs.get("rel") ?? "").toLowerCase().split(/\s+/).includes("alternate") && attrs.has("hreflang"));
       for (const [language, url] of expected) {
         const matches = alternates.filter((attrs) => attrs.get("hreflang")?.toLowerCase() === language);
         if (matches.length !== 1 || matches[0].get("href") !== url) {
@@ -69,7 +69,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const root = join(dirname(fileURLToPath(import.meta.url)), "..", "out");
   const errors = checkAlternates(root);
   if (errors.length) {
-    console.error(errors.join("\\n"));
+    console.error(errors.join("\n"));
     process.exitCode = 1;
   } else {
     console.log("MIMT bilingual canonical and hreflang metadata validated.");

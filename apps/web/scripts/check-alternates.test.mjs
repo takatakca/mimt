@@ -9,8 +9,8 @@ const PAIR = [["", "en"]];
 function page(canonical, overrides = {}) {
   const urls = { "fr-CA": "https://mimt.ca/", "en-CA": "https://mimt.ca/en/", "x-default": "https://mimt.ca/", ...overrides };
   return "<html><head><title>MIMT</title>" +
-    `<link rel="canonical" href="${canonical}">` +
-    Object.entries(urls).map(([lang, url]) => `<link rel="alternate" hrefLang="${lang}" href="${url}">`).join("") +
+    '<link rel="canonical" href="' + canonical + '">' +
+    Object.entries(urls).map(([lang, url]) => '<link rel="alternate" hrefLang="' + lang + '" href="' + url + '">').join("") +
     "</head><body></body></html>";
 }
 function fixture(fr, en, verify) {
@@ -30,11 +30,11 @@ test("accepts reciprocal bilingual canonicals and x-default", () => {
 });
 
 test("rejects an English page canonicalized to French", () => {
-  fixture(page("https://mimt.ca/"), page("https://mimt.ca/"), (errors) => assert.match(errors.join(" "), /\\/en\\/: invalid or duplicate canonical/));
+  fixture(page("https://mimt.ca/"), page("https://mimt.ca/"), (errors) => assert.match(errors.join(" "), /\/en\/: invalid or duplicate canonical/));
 });
 
 test("rejects an incorrect English alternate on the French page", () => {
-  fixture(page("https://mimt.ca/", { "en-CA": "https://other.example/en/" }), page("https://mimt.ca/en/"), (errors) => assert.match(errors.join(" "), /\\/: invalid or duplicate hreflang en-ca/));
+  fixture(page("https://mimt.ca/", { "en-CA": "https://other.example/en/" }), page("https://mimt.ca/en/"), (errors) => assert.match(errors.join(" "), /\/: invalid or duplicate hreflang en-ca/));
 });
 
 test("rejects duplicate x-default entries", () => {

@@ -53,4 +53,4 @@ console.log("MIMT release disclaimer and emergency-link checks passed.");
 console.log("MIMT static export validated: " + checked + " localized pages.");
 
 const alternateErrors = checkAlternates(root, routes);
-if (alternateErrors.length) throw new Error("Bilingual SEO metadata:\\n" + alternateErrors.join("\\n"));
+if (alternateErrors.length) throw new Error("Bilingual SEO metadata:\n" + alternateErrors.join("\n"));
