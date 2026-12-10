@@ -1,5 +1,14 @@
 # MIMT — Runbook de publication
 
+## Suivi — 10 décembre 2026, 18:24 EST — résultat exact
+
+- SHA source contrôlé : 39423b5f0efcb1ad4760d020afa8d9220f91ec17. CI #48665829759 et #48666121804 **success** (build, typecheck, tests PostgreSQL isolés, export FR/EN, contrôle des liens).
+- CD Web #48667121011 et API #48667121036 : **skipped**. Aucun SSH/rsync ni webhook Coolify n'a été exécuté pour ce SHA.
+- Web: https://mimt.ca/deploy-version.txt non récupérable par le lecteur; curl de l'environnement échoue à résoudre mimt.ca. API: /healthz et /readyz non récupérables; curl ne résout pas api.mimt.ca. App: app.mimt.ca non récupérable; curl ne résout pas l'hôte. Ces erreurs sont les limites du réseau/DNS de la session, pas des diagnostics de panne.
+- Les workflows actifs sont correctement conditionnés : Web exige MIMT_WEB_DEPLOY_ENABLED + MIMT_WEB_PARITY_REVIEWED, target SSH fiable, marqueur exact et backup hors public avant rsync sans delete, puis vérification du SHA servi. API exige MIMT_API_DEPLOY_ENABLED, webhook/token Coolify, déploiement au commit exact, puis /readyz = ok/db up/Twilio/Stripe. Les gates restent fermés; les variables/secrets ne sont pas accessibles ici et ne doivent pas être inventés ou activés.
+- Aucun changement hébergeur, base, secret, paiement, achat ou déploiement. Prochaine étape : accès et autorisation propriétaire, environnement staging + backup, vérification migrations/RLS puis release contrôlée.
+
+---
 ## Re-vérification LIVE — 10 décembre 2026
 
 - Dernier SHA contrôlé avant cette reprise : `91e2028ef473ca73c936c70e04a867e58542324a`; CI #48660165432 **success**.

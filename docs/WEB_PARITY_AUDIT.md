@@ -1,5 +1,16 @@
 # WEB-01 — Audit de parité du site public MIMT
 
+## Re-vérification publique — 10 décembre 2026, 18:24 EST
+
+Le lecteur Web a de nouveau retourné la page d'accueil FR https://mimt.ca/ et le comparateur https://mimt.ca/comparer/. L'accueil montre Gratuit à 120 min app↔app, Essentiel 12,99 $/mois et Premium 29,99 $/mois, avec activation « dès le paiement »; la FAQ sur la même page indique cependant que les prix sont proposés et seront confirmés avant toute inscription payante, et que l'App Web est en préparation. Le comparateur affiche aussi 120 min app↔app, Premium 29,99 $ et Affaires à partir de 34,99 $/ligne, plus des déclarations de base Canada/Loi 25.
+
+Comparaison main : packages/shared/src/plans.ts garde Free à 30 min PSTN/50 SMS et Premium à 19,99 $; HomePage.tsx conserve le statut « bientôt »/liste d'attente, et WebAppPage.tsx précise que l'app n'est pas ouverte au public. La page publique cite Claude/Anthropic tandis que la source IA du dépôt n'engage pas de fournisseur. Pas de décision commerciale, d'implémentation ou d'affirmation légale modifiée.
+
+Lecture tentée sans succès pour /deploy-version.txt, api.mimt.ca/healthz, api.mimt.ca/readyz, app.mimt.ca/ et mimt.ca/en/. curl depuis le runtime retourne Could not resolve host pour mimt.ca, api.mimt.ca et app.mimt.ca; ne pas conclure à une panne publique. Aucun SHA live, API ready, app fonctionnelle ou parité EN n'est prouvé.
+
+CI #48665829759 et #48666121804 : **success**. CD Web #48667121011 et API #48667121036 sur le SHA 39423b5 : **skipped**. Garder les gates fermés; l'étape suivante reste l'approbation de l'offre/claims et l'accès au staging/hosting/DB MIMT autorisés.
+
+---
 Date : 2026-10-14 · Source publique consultée : https://mimt.ca/ · Comparaison avec le code source `main` au commit `fda2694dacccb85a19a9fd24dcf0d0abf05522f3`.
 
 **Statut : audit technique exécuté; validation éditoriale et contractuelle encore requise avant un premier remplacement du site public.** Aucun déploiement ni preuve de parité parfaite. La copie `apps/web` est en français et en anglais; la comparaison de contenu en ligne a pu être menée sur les pages françaises et non de manière exhaustive sur toutes les pages anglaises.

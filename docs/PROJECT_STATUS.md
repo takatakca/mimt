@@ -1,5 +1,15 @@
 # MIMT — État vérifié du projet
 
+## Suivi — 10 décembre 2026, 18:24 EST — état non-LIVE
+
+- main a été vérifiée au commit code 39423b5f0efcb1ad4760d020afa8d9220f91ec17. CI #48665829759 et #48666121804 **success** (tests, PostgreSQL isolé, export bilingue, liens). Le journal de reprise est au commit 8072168142607b046b50b5db43d13ac107e78355.
+- Les jobs CD Web #48667121011 et API #48667121036 sur le SHA 39423b5 sont **skipped**. Aucun déploiement de ce SHA n'est confirmé.
+- /deploy-version.txt, /healthz, /readyz, app.mimt.ca/ et /en/ demeurent non récupérables avec les outils publics présents. curl donne une erreur de résolution DNS sur les trois hôtes; ce n'est pas un diagnostic de panne publique. L'accueil FR et /comparer/ restent lisibles dans le crawl; leur contenu diverge des offres et du statut déclarés dans main.
+- **Statut global : NON finalisé / LIVE non vérifié.** Pas de SHA servi exact, de readiness API, d'E2E télécom ni de preuve de DB/RLS/backup en production.
+- PR #2 reste ouverte/non fusionnée (actuellement mergeable=false / dirty selon l'API); aucune action sur cette branche. WEB-02 reste réservé.
+- Drive indisponible par politique admin; notes enregistrées dans GitHub seulement. Blocages : approbation propriétaire de l'offre/claims, hébergement et secrets, DB MIMT Canada, fournisseur 9-1-1 et validations légales/CRTC/CCTS/Loi 25, comptes et appareils natifs.
+
+---
 ## Re-vérification LIVE actuelle — 10 décembre 2026
 
 - **Dépôt :** `takatakca/mimt`, `main` au départ de la reprise `91e2028ef473ca73c936c70e04a867e58542324a`; CI #48660165432 **success**. CD Web #48660396177 et API #48660396273 **skipped** sur ce SHA.

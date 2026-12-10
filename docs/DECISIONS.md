@@ -20,6 +20,11 @@ Mise à jour : 2026-10-14. Distinguer décisions approuvées, orientations de co
 
 | D-13 | Conserver dans la CI des assertions d'avis pré-lancement bilingues et de références au 9-1-1 dans les pages clés | Éviter qu'une page statique présente un service non ouvert comme déjà commercialisé | `apps/web/scripts/check-export.mjs`, CI run `38624276434` |
 
+## Confirmation opérationnelle — 10 décembre 2026, 18:24 EST
+
+Les re-vérifications CI #48665829759 et #48666121804 sont **success**; les jobs CD Web #48667121011 et API #48667121036 sont **skipped** sur le commit contrôlé 39423b5f0efcb1ad4760d020afa8d9220f91ec17. Les endpoints de version/santé n'ont pas été confirmés; la résolution DNS depuis la session est indisponible. Cette CI ne modifie aucune décision produit et n'autorise aucune mise en production. La prudence des décisions D-07, D-12, D-21 reste inchangée : pas de remplacement du site public ni d'activation CD avant approbation de contenu, accès serveur/secret manager, DB MIMT isolée, backup/rollback et validations juridiques/télécom/9-1-1.
+
+---
 ## Décisions ou validations toujours ouvertes
 
 - Confirmation du fournisseur, des tarifs finaux et des contrats légaux, notamment l'IA et les échanges hors Québec.

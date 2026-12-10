@@ -1,5 +1,13 @@
 # MIMT — File de travail priorisée
 
+## Suivi — 10 décembre 2026, 18:24 EST
+
+- Re-vérification terminée : CI #48665829759 et #48666121804 **success** sur les commits 6e2fc353 et 39423b5; les jobs CD API #48667121036 et Web #48667121011 sont **skipped** sur 39423b5.
+- /deploy-version.txt, /healthz, /readyz et l'App Web n'ont pas été confirmés; runtime curl ne résout pas les trois hôtes. Ne pas traduire cette limite réseau en panne publique ni en preuve LIVE.
+- Les tâches de release restent owner/access-blocked : décision commerciale/claims, accès serveur + Coolify/secrets, DB MIMT Canada + migrations/RLS/backup, validation télécom et légale, comptes/appareils natifs. PR #2 et WEB-02 restent dans leur fil dédié. Drive absent (admin).
+- Prochaine action exacte : obtenir la décision écrite et les accès autorisés; ensuite staging/backup/rollback, migrations/RLS, test /readyz et tests opérateur autorisés; ouvrir CD uniquement après revue parité + autorisations.
+
+---
 ## Reprise de finalisation — état réel au 10 décembre 2026
 
 | ID | Priorité | État courant | Prochain critère observable |
