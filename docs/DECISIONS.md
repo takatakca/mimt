@@ -83,3 +83,93 @@ Le crawl public FR du 10 décembre montre Free à 120 minutes app-à-app, Essent
 
 **Décision conservatoire :** un crawl public ne constitue pas une approbation commerciale, contractuelle ou de conformité. Ne pas modifier les prix, caps, disponibilité, parcours de paiement, statut de l'App Web ou fournisseur IA dans le code avant validation écrite de Matt et preuves contractuelles/API. Ne pas écraser le site live avec l'export main, ni activer les CD avant vérification des accès, du docroot, du backup/rollback, de la base MIMT Canada, des migrations/RLS et du fournisseur 9-1-1. La copie publique sur la résidence des données (base Canada / Loi 25) doit être vérifiée sur l'environnement réel avant de rester une promesse ferme.
 
+
+## Suivi opérationnel — 11 décembre 2026
+
+Aucune nouvelle décision propriétaire n'a été reçue ou approuvée pendant cette vérification. D-10 (fournisseur IA non garanti par le seul code) et D-11 (tarifs à confirmer) restent inchangées. CI #48687459036 est verte sur le HEAD `9586ea1fc7e3bf84ed799fca512682543561e57b`; les CD Web #48687638147 et API #48687638289 sont **skipped**. La vérification LIVE de `deploy-version.txt`, `/healthz`, `/readyz`, App Web et EN demeure non concluante (lecteur Web inaccessible; DNS curl non résolu dans cette session), donc aucun SHA servi/readiness/prod E2E n'est prouvé. Google Drive est `DISABLED_BY_ADMIN / NOT_AVAILABLE`; notes mises à jour dans GitHub seulement. Aucun prix, claim, fournisseur, accès, gate ou politique produit n'a été modifié.
+
+---
+
+tinguer décisions approuvées, orientations de code et points encore sans validation.
+
+| ID | Décision en vigueur | Raison / contrainte | Source / validation |
+| --- | --- | --- | --- |
+| D-01 | MIMT est un produit autonome, membre de GROUPE TAKATAK; TAKATAK reste l'autorité d'identité, de droits et d'activation | Ne pas fusionner les interfaces et ne pas créer un CRM maître concurrent | `AGENTS.md`, `README.md`, `docs/MIMT-MVP.md` |
+| D-02 | Français d'abord, anglais second | Québec; site statique `/` + `/en/` | `apps/web` |
+| D-03 | Marque électrique bleue sur bleu marine; vert réservé aux états | Cohérence de marque | `docs/BRAND.md` |
+| D-04 | Next.js export statique pour mimt.ca, API Fastify Node 22 et app Expo native | Site hébergeable sans build lourd sur MochaHost; code partagé TypeScript | `README.md`, `apps/web/README.md` |
+| D-05 | Base MIMT séparée de TAKATAK, RLS et accès serveur seulement aux secrets | Isolation réglementaire et par produit; Loi 25 | `supabase/README.md` |
+| D-06 | 9-1-1 toujours prioritaire, malgré dépassements de forfait | Exigence télécom et sécurité | `AGENTS.md`, tests API |
+| D-07 | Pas de déploiement SSH sans preuve de la racine de mimt.ca | Éviter écrasement d'un site public différent | `.github/workflows/deploy-web.yml` |
+| D-08 | Les formulaires Web peuvent envoyer au serveur MIMT après configuration; sinon ouvrir un courriel | Le site reste utilisable sans API; ne pas feindre qu'un lead a été reçu | `apps/web/components/LeadForm.tsx` |
+| D-09 | Demande de consentement marketing distincte du contact; désactivée par défaut; jamais une preuve de consentement vérifié sans étape de confirmation | LCAP / Loi 25; `public_leads.marketing_opt_in_requested` | `apps/api/src/routes/publicLeads.ts` |
+| D-10 | Fonctions IA encore en projet et soumis à consentement, pas de fournisseur garanti par le seul code du site | Les textes live et les implémentations ne sont pas intégralement synchronisés | `apps/web/components/pages/AiPage.tsx` |
+| D-11 | Tarifs présentés comme propositions, pas comme offres en vigueur | Marché et coûts transporteur à valider | `packages/shared/src/plans.ts`, `docs/MIMT-MVP.md` |
+
+| D-12 | Une première publication du site exige une revue de parité explicite; aucune suppression de fichiers distants, sauvegarde pré-déploiement hors répertoire public, marqueur nommé `mimt.ca` | Eviter d'écraser un site existant plus complet | `.github/workflows/deploy-web.yml`, `docs/WEB_PARITY_AUDIT.md` |
+
+| D-13 | Conserver dans la CI des assertions d'avis pré-lancement bilingues et de références au 9-1-1 dans les pages clés | Éviter qu'une page statique présente un service non ouvert comme déjà commercialisé | `apps/web/scripts/check-export.mjs`, CI run `38624276434` |
+
+## Confirmation opérationnelle — 10 décembre 2026, 18:24 EST
+
+Les re-vérifications CI #48665829759 et #48666121804 sont **success**; les jobs CD Web #48667121011 et API #48667121036 sont **skipped** sur le commit contrôlé 39423b5f0efcb1ad4760d020afa8d9220f91ec17. Les endpoints de version/santé n'ont pas été confirmés; la résolution DNS depuis la session est indisponible. Cette CI ne modifie aucune décision produit et n'autorise aucune mise en production. La prudence des décisions D-07, D-12, D-21 reste inchangée : pas de remplacement du site public ni d'activation CD avant approbation de contenu, accès serveur/secret manager, DB MIMT isolée, backup/rollback et validations juridiques/télécom/9-1-1.
+
+---
+## Confirmation opérationnelle — 10 décembre 2026, 20:06 EST
+
+CI #48672478079 **success** sur `cf43d4a`; CD Web #48672645328 et API #48672645418 **skipped**. Pas de preuve de SHA servi ni de `/readyz`; Drive est `DISABLED_BY_ADMIN / NOT_AVAILABLE`. Aucune décision produit, activation CD, modification de secrets/DB ou mise en production n'est autorisée par ces résultats. Maintenir les gates jusqu'aux validations et accès propriétaire décrits ci-dessous.
+
+---
+## Décisions ou validations toujours ouvertes
+
+- Confirmation du fournisseur, des tarifs finaux et des contrats légaux, notamment l'IA et les échanges hors Québec.
+- Nom et fonction officiels du responsable de la protection des renseignements personnels; durées de rétention.
+- Qui héberge le site public, comment accéder à sa racine documentaire, et si la synchronisation remplace le site en place ou passe par un staging.
+- CRTC/CCTS, accès à Twilio production, routage 9-1-1, magasins Apple/Google, capacité PBX Affaires.
+- Validation du canal d'envoi (courriel, API) et du processus de double confirmation marketing avant toute campagne.
+
+**Vérification 2026-10-14 :** aucun projet MIMT n'apparaît dans les cinq projets de la connexion Supabase accessible. On ne réutilise **pas** TAKATAK STAGING comme base télécom MIMT.
+
+**Réserve IA (WEB-01) :** la production publiée mentionne « Claude/Anthropic » et des limites monétaires IA qui ne sont pas vérifiées comme intégrées, contractées ou appliquées par l'API. La copie GitHub présente ces capacités comme prévues; ne pas engager contractuellement des fournisseurs ou des montants à partir du seul texte live.
+
+## Décisions techniques — validation sécurité/qualité du 14 octobre 2026
+
+- **D-14 / Proxys :** ne faire confiance à `X-Forwarded-For` que lorsque l'adresse IP immédiate est dans `TRUSTED_PROXY_CIDRS`. Aucun proxy fiable par défaut; ne pas autoriser tous les réseaux. Justification : empêcher les clients non fiables de contourner les limites IP en forgeant des en-têtes. Code `apps/api/src/app.ts`, `config.ts`; CI `38626239265` réussie.
+- **D-15 / Liens :** refuser la publication d'un export Web comprenant des liens internes manquants ou des ancres invalides; vérifier les deux langues. Code `apps/web/scripts/check-links.mjs`; CI `38625918929` réussie.
+- **Décision ouverte :** sélectionner les IP du proxy réel et une limitation de requêtes centralisée avant l'usage multi-instance. Ne jamais confondre contrôle de qualité du site statique et essai télécom réel.
+
+## D-16 — Limiteur mémoire à capacité bornée (15 octobre 2026)
+
+Il est interdit d'évincer une clé encore active pour accueillir de nouvelles clés de requêtes : cela effacerait son quota de sécurité. Le limiteur mono-processus purge seulement les entrées inactives dont la fenêtre de recharge est écoulée, puis **refuse** les nouvelles clés si les 50 000 emplacements sont occupés; les règles invalides et retours d'horloge ne donnent aucun jeton. Les règles anti-abus du 9-1-1 sont exclues de son chemin prioritaire. Ce mécanisme limite l'empreinte mémoire mais ne remplace pas un compteur partagé pour plusieurs instances. `apps/api/src/fraud/rateLimiter.ts`, CI `38734095766`.
+
+## D-17 — Quotas métier atomiques privés (15 octobre 2026)
+
+Implémenter les quotas anti-abus métier partagés sur la base PostgreSQL **MIMT uniquement** : une transaction et un verrou `SELECT FOR UPDATE` sérialisent les crédits par identité; conserver uniquement un HMAC-SHA256 des clés avec secret distinct `RATE_LIMIT_HMAC_KEY`, refuser les demandes limitées en cas de panne sans repli sur des quotas locaux. La table est privée avec RLS, ni `anon` ni `authenticated` ne doivent y avoir accès; les enregistrements expirés peuvent être purgés après la fenêtre de recharge plus une marge. Le chemin d'appel d'urgence 9-1-1 ne consulte pas ce limiteur. Code `apps/api/src/fraud/postgresRateLimiter.ts`, migration `20261015173000_shared_rate_limit_buckets.sql`; CI réelle `38775431115` réussie.
+
+**Non approuvé :** activation en production ou plusieurs réplicas avant projet MIMT dédié, migration appliquée, secret sécurisé, limite HTTP distribuée et coordination de l'outbox. Cette décision ne prétend pas que les contraintes télécom/CRTC sont satisfaites.
+
+## D-18 — Disponibilité Postgres conditionnée aux migrations et à RLS (15 octobre 2026)
+
+Un simple `select 1` ne suffit pas à dire l'API télécom prête. `PostgresRepository.ping` vérifie les 24 tables de la base MIMT attendue (schéma `public`) avec RLS actif avant le statut `/readyz` ; une base partiellement migrée doit retourner `503`. Justification : éviter le faux « prêt » et l'ouverture d'une API privée dépourvue de protections structurelles. Code `apps/api/src/repo/postgres.ts`, test sur PostgreSQL isolé, [CI #38776170530](https://github.com/takatakca/mimt/actions/runs/38776170530) réussie. **Limite :** des politiques RLS incorrectes peuvent exister malgré le drapeau actif; des essais multi-rôles restent obligatoires avant production.
+
+## Décisions D-17 et D-18 — 15 octobre 2026
+
+- **D-17 / Quota HTTP inter-instances :** ajouter un contrôle de 300 requêtes/minute/IP à l'aide du même magasin PostgreSQL et des clés HMAC que les limites métier, sans rediriger les appels d'urgence, les opérations E911, la santé ni les callbacks signés dans un chemin bloqué par la base anti-abus. Les quotas par route fournis par Fastify restent locaux. Vérification CI `38791371698`.
+- **D-18 / Outbox TAKATAK at-least-once :** réserver les événements via verrous de lignes `SKIP LOCKED` et `next_attempt_at` avec bail court, sans nouvelle table ni migration. Cette réservation résout la concurrence ordinaire des travailleurs, **pas** le cas succès HTTP suivi d'un crash avant l'acquittement SQL. Les récepteurs TAKATAK doivent implémenter l'idempotence sur l'ID stable. Vérification CI `38792255274`. Toute modification de TAKATAK nécessite une coordination distincte.
+
+## D-19 — Maintenance en lots du limiteur d'abus (16 octobre 2026)
+
+Les quotas partagés PostgreSQL conservés sous HMAC ne sont supprimés que lorsque leur délai complet de recharge et une heure de sécurité se sont écoulés. Les transactions doivent être **bornées** et les lignes concurrentes ignorées (`SKIP LOCKED`); une suppression intégrale sans limite risquerait de bloquer le service lorsque de nombreux clients ont été créés. L'API exécute la maintenance au démarrage puis à cadence de cinq minutes, 10 × 1 000 lignes maximum par passage; le traitement de l'urgence 9-1-1 ne dépend jamais de ce nettoyage. La surveillance de production demeure à vérifier.
+
+**Confirmation complémentaire — 16 octobre 2026 :** CI du code optimisé `9305b270` : [#38882978609](https://github.com/takatakca/mimt/actions/runs/38882978609) **réussie**. CI de la relève `16aee1b5` : [#38883162397](https://github.com/takatakca/mimt/actions/runs/38883162397) **réussie**. La tâche horaire autorisée « MIMT — Reprise GitHub » a été réactivée, sans permission supplémentaire de déployer. Cette confirmation produit un nouveau commit documentaire, dont il faut revérifier le SHA/CI après push. API/Web toujours `skipped`; aucune mise en production confirmée.
+
+## D-20 — Rejet des acquittements par travailleurs à bail périmé (16 octobre 2026)
+
+Une réservation `takatak_outbox` n'accorde le droit d'acquitter ou de modifier les tentatives qu'au détenteur de la valeur exacte de `next_attempt_at` retournée par `claimDueOutbox`. PostgreSQL compare la valeur dans le `WHERE` de l'`UPDATE`; la mémoire suit la même règle. Cette protection ne remplace pas la déduplication `id` par le destinataire TAKATAK, nécessaire après une retransmission réseau. Aucune migration; CI `38942191701` réussie. Aucun chemin 9-1-1 affecté.
+
+## D-21 — Contrôle de la source de vérité et des affirmations publiques — 10 décembre 2026
+
+Le crawl public FR du 10 décembre montre Free à 120 minutes app-à-app, Essentiel à 12,99 $ et Premium à 29,99 $, avec activation « dès paiement ». Le même site indique ailleurs que l'offre et les prix sont proposés et confirmés avant inscription payante, et que l'App Web est encore en préparation. La page publique mentionne Claude/Anthropic, tandis que `AiPage.tsx` garde le fournisseur et les conditions non confirmés. Le comparateur live décrit les plans actuels différents de `PLANS` dans `packages/shared/src/plans.ts` (Free 30 min/50 SMS et Premium 19,99 $).
+
+**Décision conservatoire :** un crawl public ne constitue pas une approbation commerciale, contractuelle ou de conformité. Ne pas modifier les prix, caps, disponibilité, parcours de paiement, statut de l'App Web ou fournisseur IA dans le code avant validation écrite de Matt et preuves contractuelles/API. Ne pas écraser le site live avec l'export main, ni activer les CD avant vérification des accès, du docroot, du backup/rollback, de la base MIMT Canada, des migrations/RLS et du fournisseur 9-1-1. La copie publique sur la résidence des données (base Canada / Loi 25) doit être vérifiée sur l'environnement réel avant de rester une promesse ferme.
+
