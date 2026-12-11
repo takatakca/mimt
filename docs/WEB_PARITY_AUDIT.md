@@ -1,5 +1,10 @@
 # WEB-01 — Audit de parité du site public MIMT
 
+## Vérification de suivi — 10 décembre 2026, 20:06 EST
+
+CI #48672478079 **success** sur `cf43d4a`; CD Web #48672645328 et API #48672645418 **skipped**. Nouvel essai de lecture de `deploy-version.txt`, `api.mimt.ca/healthz`, `api.mimt.ca/readyz`, `app.mimt.ca/` et `mimt.ca/en/` non concluant via le lecteur Web. Aucun SHA de production ou readiness n'est prouvé. Ne pas assimiler la non-accessibilité des outils à une panne publique. Les écarts de prix, disponibilité, IA et claims juridiques déjà consignés demeurent à arbitrer avant publication.
+
+---
 ## Re-vérification publique — 10 décembre 2026, 18:24 EST
 
 Le lecteur Web a de nouveau retourné la page d'accueil FR https://mimt.ca/ et le comparateur https://mimt.ca/comparer/. L'accueil montre Gratuit à 120 min app↔app, Essentiel 12,99 $/mois et Premium 29,99 $/mois, avec activation « dès le paiement »; la FAQ sur la même page indique cependant que les prix sont proposés et seront confirmés avant toute inscription payante, et que l'App Web est en préparation. Le comparateur affiche aussi 120 min app↔app, Premium 29,99 $ et Affaires à partir de 34,99 $/ligne, plus des déclarations de base Canada/Loi 25.

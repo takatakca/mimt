@@ -1,5 +1,15 @@
 # MIMT — Relève automatique d'agent
 
+## Suivi — 10 décembre 2026, 20:06 EST
+
+- **CI du commit de notes précédent :** [#48672478079](https://github.com/takatakca/mimt/actions/runs/48672478079) est **success** sur `cf43d4ae65db45fb701b0f7284a9ca86a89c4b69`; toutes les étapes, y compris tests PostgreSQL isolés, typecheck, export bilingue, contrôles de liens et publication de l'artifact, sont réussies.
+- **CD déclenché automatiquement après cette CI :** [Web #48672645328](https://github.com/takatakca/mimt/actions/runs/48672645328) et [API #48672645418](https://github.com/takatakca/mimt/actions/runs/48672645418) sont tous deux **skipped**. Les workflows sont actifs, mais leurs conditions d'activation/approbation et secrets ne sont pas satisfaites; aucun déploiement de `cf43d4a` n'a eu lieu.
+- **Endpoints re-testés :** le lecteur Web ne peut toujours pas accéder à `https://mimt.ca/deploy-version.txt`, `https://api.mimt.ca/healthz`, `https://api.mimt.ca/readyz`, `https://app.mimt.ca/` ni `https://mimt.ca/en/`. Les outils de cette session ne fournissent donc ni SHA servi, ni readiness API, ni preuve de l'App Web ou de la parité anglaise. Les échecs précédents de résolution DNS curl restent une limitation de cet environnement, pas un diagnostic de panne.
+- **Drive :** nouvelle recherche Plugin Directory confirme `google-drive` = `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed:false`; aucun outil Drive n'est disponible. Les notes sont maintenues dans GitHub uniquement.
+- **PR #2 :** toujours `open`, `merged:false`, head `b7a1916765f71a6ca1bcb37e90d61fe043a1c834`; `mergeable:null`, état `unknown` dans la réponse actuelle. Ne pas décrire comme dirty/mergeable, ne pas modifier ni fusionner; WEB-02 reste réservé.
+- **Statut et prochaine action :** non LIVE vérifié. Attendre décision écrite de Matt sur l'offre/claims canoniques et accès autorisés à l'hébergement SSH/Coolify/secrets, DB MIMT Canada, sauvegarde/rollback, fournisseur et validations télécom/légales et appareils de test. Ensuite seulement staging, DB/migrations/RLS, tests readiness et télécom, puis CD gated et vérification du SHA servi. Aucun achat, paiement, secret, base, réglage CD ou déploiement modifié.
+
+---
 ## Suivi — 10 décembre 2026, 18:24 EST — CI, CD et vérification publique
 
 - **SHA et CI :** le code testé était 39423b5f0efcb1ad4760d020afa8d9220f91ec17. Les runs [#48665829759](https://github.com/takatakca/mimt/actions/runs/48665829759) et [#48666121804](https://github.com/takatakca/mimt/actions/runs/48666121804) sont **success**; installation, build partagé, typecheck, tests dont PostgreSQL isolé, build/export bilingue et contrôle des liens sont réussis. La reprise du journal a été poussée au commit 8072168142607b046b50b5db43d13ac107e78355; le présent commit met à jour les notes de suivi.

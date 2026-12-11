@@ -25,6 +25,11 @@ Mise à jour : 2026-10-14. Distinguer décisions approuvées, orientations de co
 Les re-vérifications CI #48665829759 et #48666121804 sont **success**; les jobs CD Web #48667121011 et API #48667121036 sont **skipped** sur le commit contrôlé 39423b5f0efcb1ad4760d020afa8d9220f91ec17. Les endpoints de version/santé n'ont pas été confirmés; la résolution DNS depuis la session est indisponible. Cette CI ne modifie aucune décision produit et n'autorise aucune mise en production. La prudence des décisions D-07, D-12, D-21 reste inchangée : pas de remplacement du site public ni d'activation CD avant approbation de contenu, accès serveur/secret manager, DB MIMT isolée, backup/rollback et validations juridiques/télécom/9-1-1.
 
 ---
+## Confirmation opérationnelle — 10 décembre 2026, 20:06 EST
+
+CI #48672478079 **success** sur `cf43d4a`; CD Web #48672645328 et API #48672645418 **skipped**. Pas de preuve de SHA servi ni de `/readyz`; Drive est `DISABLED_BY_ADMIN / NOT_AVAILABLE`. Aucune décision produit, activation CD, modification de secrets/DB ou mise en production n'est autorisée par ces résultats. Maintenir les gates jusqu'aux validations et accès propriétaire décrits ci-dessous.
+
+---
 ## Décisions ou validations toujours ouvertes
 
 - Confirmation du fournisseur, des tarifs finaux et des contrats légaux, notamment l'IA et les échanges hors Québec.

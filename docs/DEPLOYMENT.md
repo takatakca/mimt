@@ -1,5 +1,13 @@
 # MIMT — Runbook de publication
 
+## Suivi — 10 décembre 2026, 20:06 EST — CI et CD de `cf43d4a`
+
+- CI #48672478079 **success**; toutes les étapes de build/typecheck/tests/exports/liens/artifact sont vertes.
+- CD Web #48672645328 et API #48672645418 **skipped**. Aucun SSH/rsync ni webhook Coolify déclenché. Les workflows restent actifs et conditionnés par les gates/approbations/secrets.
+- Endpoints `deploy-version.txt`, `/healthz`, `/readyz`, App Web et EN non accessibles via le lecteur Web; SHA live et readiness non attestés.
+- Ne pas activer les gates ni inventer des secrets. Attendre les accès et l'autorisation propriétaire; staging, backup/rollback, DB/RLS, vérification puis publication contrôlée.
+
+---
 ## Suivi — 10 décembre 2026, 18:24 EST — résultat exact
 
 - SHA source contrôlé : 39423b5f0efcb1ad4760d020afa8d9220f91ec17. CI #48665829759 et #48666121804 **success** (build, typecheck, tests PostgreSQL isolés, export FR/EN, contrôle des liens).

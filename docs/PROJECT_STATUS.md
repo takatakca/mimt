@@ -1,5 +1,13 @@
 # MIMT — État vérifié du projet
 
+## Suivi — 10 décembre 2026, 20:06 EST — état actuel
+
+- Le commit précédent `cf43d4ae65db45fb701b0f7284a9ca86a89c4b69` a sa CI #48672478079 **success** (toutes étapes vertes). Les CD Web #48672645328 et API #48672645418 déclenchés après la CI sont **skipped**.
+- Les endpoints `/deploy-version.txt`, `/healthz`, `/readyz`, `app.mimt.ca/` et `/en/` restent non confirmés; aucune preuve de SHA servi ou d'API prête. Google Drive est confirmé `DISABLED_BY_ADMIN / NOT_AVAILABLE`; notes GitHub uniquement.
+- PR #2 reste ouverte/non fusionnée, head `b7a1916765f71a6ca1bcb37e90d61fe043a1c834`; état mergeability inconnu. Ne pas toucher PR #2 ni WEB-02.
+- **Statut global : NON finalisé / LIVE non vérifié.** Bloqué sur décision propriétaire et accès hébergement/Coolify/secrets, DB Canada, sauvegardes, validations télécom/légales et appareils de test.
+
+---
 ## Suivi — 10 décembre 2026, 18:24 EST — état non-LIVE
 
 - main a été vérifiée au commit code 39423b5f0efcb1ad4760d020afa8d9220f91ec17. CI #48665829759 et #48666121804 **success** (tests, PostgreSQL isolé, export bilingue, liens). Le journal de reprise est au commit 8072168142607b046b50b5db43d13ac107e78355.

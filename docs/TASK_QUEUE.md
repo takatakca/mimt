@@ -1,5 +1,12 @@
 # MIMT — File de travail priorisée
 
+## Suivi — 10 décembre 2026, 20:06 EST
+
+- CI #48672478079 **success** sur `cf43d4a`; CD Web #48672645328 et API #48672645418 **skipped** après cette CI.
+- Endpoints version/health/readiness/App Web/EN non confirmés; aucune preuve LIVE. Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE`.
+- Prochaine action : Matt confirme offre/claims et fournit accès autorisés hébergement/Coolify/secrets + DB MIMT Canada + validations télécom/légales et appareils. Puis staging/backup/migrations/RLS/tests, déploiement gated, preuve SHA servi et `/readyz`.
+
+---
 ## Suivi — 10 décembre 2026, 18:24 EST
 
 - Re-vérification terminée : CI #48665829759 et #48666121804 **success** sur les commits 6e2fc353 et 39423b5; les jobs CD API #48667121036 et Web #48667121011 sont **skipped** sur 39423b5.
