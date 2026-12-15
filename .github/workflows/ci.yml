@@ -35,10 +35,29 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @mimt/shared build
       - run: pnpm typecheck
-      - name: Run tests (including isolated PostgreSQL concurrency)
+      - name: Prepare the disposable repository contract database
         env:
-          MIMT_RATE_LIMIT_TEST_DATABASE_URL: postgresql://postgres:postgres_test_only@localhost:5432/mimt_ci
-        run: pnpm test
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Keep contract truncations separate from rate limiting and outbox tests.
+          docker exec "$POSTGRES_CONTAINER" createdb -U postgres mimt_ci_contracts
+          for sql in .github/ci/contract-db.sql supabase/migrations/*.sql; do
+            docker exec -i "$POSTGRES_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d mimt_ci_contracts < "$sql"
+          done
+      - name: Run non-API workspace tests
+        run: pnpm -r --filter '!@mimt/api' --if-present test
+      - name: Run all API tests including repository, outbox and concurrency contracts
+        shell: bash
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:postgres_test_only@127.0.0.1:5432/mimt_ci_contracts
+          MIMT_RATE_LIMIT_TEST_DATABASE_URL: postgresql://postgres:postgres_test_only@127.0.0.1:5432/mimt_ci
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/mimt-api-tests.json"
+          pnpm --filter @mimt/api test --reporter=default --reporter=json --outputFile.json="$report"
+          jq -e '.numTotalTests > 0 and .numPassedTests == .numTotalTests and .numFailedTests == 0 and .numPendingTests == 0 and .numTodoTests == 0' "$report"
       - name: Verify configured public forms endpoint
         shell: bash
         env:
