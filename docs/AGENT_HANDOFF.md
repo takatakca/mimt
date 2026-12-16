@@ -14,6 +14,12 @@
 
 # MIMT — Relève automatique d'agent
 
+## 15 décembre 2026 UTC — Sécurité du verrou et contrats SQL
+
+Branche `codex/mimt-secondary-security-20261215`, base vérifiée [d291ff6143cb87e785870ab282ad38b7553e70fc](https://github.com/takatakca/mimt/commit/d291ff6143cb87e785870ab282ad38b7553e70fc). La [CI de base](https://github.com/takatakca/mimt/actions/runs/49375350349/job/151959037954) annonçait 168 tests API réussis, dix ignorés. Elle fournissait seulement la connexion de concurrence. Le fichier `.github/workflows/ci.yml` utilise maintenant deux bases temporaires séparées et refuse un rapport incomplet. [Procédure locale](../apps/api/README.md#contrats-postgresql-sur-une-instance-jetable).
+
+Sous Node 22.24.0 et pnpm 10.28.0, installation figée, typecheck, builds API et vitrine, 178 tests API, 29 mobiles, six partagés, sept tests de liens et 1 037 liens sur 30 pages réussis. PostgreSQL 17.12 local, préambule refusé sur le mauvais nom de base. Les deux audits renvoient encore le code 1. Vérifier la CI PostgreSQL 16 sur la branche de revue. Aucun déploiement ni secret réel.
+
 ## Relève automatique MIMT — 14 décembre 2026 — continuation read-only
 
 ## Reprise MIMT — 14 décembre 2026 — contrôle successeur 36+ preuves read-only

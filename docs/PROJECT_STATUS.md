@@ -1,5 +1,9 @@
 # MIMT — État vérifié du projet
 
+## 15 décembre 2026 UTC — Sécurité du verrou et contrats SQL
+
+Le verrou de la branche met à jour Next.js 16.4.5, Fastify 5.12.9, Zod API 4.6.7, Vitest 4.1.12 et plusieurs dépendances transitives. `pnpm audit --json` passe de 65 avis (5 critiques, 17 hauts, 31 modérés, 12 faibles) à 8 (2 hauts et 6 modérés). `pnpm audit --prod --json` passe de 60 à 8. Les huit avis concernent la chaîne mobile. Les contrats locaux passent sur deux bases jetables, 178 tests sur 178. La validation des appareils et la publication restent distinctes.
+
 ## Reprise MIMT — 14 décembre 2026 — successeur / 41 contrôles read-only
 
 ## Reprise MIMT — 14 décembre 2026 — contrôle successeur 36+ preuves read-only

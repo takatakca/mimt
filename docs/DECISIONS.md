@@ -1,5 +1,9 @@
 # MIMT — Journal des décisions
 
+## 15 décembre 2026 UTC — Sécurité du verrou et contrats SQL
+
+Conserver la distinction entre les deux dépôts. Une CI verte de ce dépôt ne confirme aucune version servie. Séparer les tests SQL destructifs des tests de concurrence, limiter les rôles simulés à la CI et échouer si des tests API sont ignorés. Maintenir les versions majeures attendues des modules natifs jusqu’à validation des dépendances parentes.
+
 ## Journal des décisions MIMT — 14 décembre 2026 — état actuel
 
 ## Reprise MIMT — 14 décembre 2026 — contrôle successeur 36+ preuves read-only

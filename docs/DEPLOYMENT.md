@@ -1,5 +1,9 @@
 # MIMT — Runbook de publication
 
+## 15 décembre 2026 UTC — Sécurité du verrou et contrats SQL
+
+Ce dépôt n’est pas la source des révisions publiques mesurées le 15 décembre 2026 à 05 h 42 UTC. Les deux manifestes correspondent à [takatakca/mimtcaapp à 31d97be6](https://github.com/takatakca/mimtcaapp/commit/31d97be625747a37a0e8b5f159f791a1f22f57d9) et la disponibilité API indique le même préfixe. [Incident #128](https://github.com/takatakca/mimtcaapp/issues/128) ouvert. La CI de ce dépôt utilise uniquement des bases éphémères. Ne pas activer de publication concurrente. Vérifier séparément les déclencheurs et la parité avant toute décision de transfert.
+
 ## Reprise MIMT — 14 décembre 2026 — CD, preuve publique et HTTP
 
 ## Reprise MIMT — 14 décembre 2026 — contrôle successeur 36+ preuves read-only

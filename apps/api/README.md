@@ -119,17 +119,14 @@ Run: `pnpm install && pnpm --filter @mimt/shared build && pnpm --filter @mimt/ap
 - **Repository**: `Repository` interface with `PostgresRepository` and `MemoryRepository`; `test/repo.contract.test.ts` runs the same assertions against both.
 - **Logs**: pino with redaction of auth headers, signatures, tokens and message bodies; request logs keep only the path.
 
-### Tests against Postgres
+### Contrats PostgreSQL sur une instance jetable
 
-```bash
-createdb mimt_test
-psql mimt_test -c "create role anon; create role authenticated; create role service_role bypassrls; create schema auth;
-  create function auth.uid() returns uuid language sql stable as 'select null::uuid';"
-psql mimt_test -f supabase/migrations/0001_init.sql
-psql mimt_test -f supabase/migrations/0002_push_tokens.sql
-psql mimt_test -f supabase/migrations/0003_devices_rewards.sql
-TEST_DATABASE_URL=postgres://localhost/mimt_test pnpm --filter @mimt/api test
-```
+La [CI](../../.github/workflows/ci.yml) crée une instance PostgreSQL temporaire et deux bases distinctes. Aucun accès de production ne doit être fourni. Les contrats vident des tables à chaque essai. Les tests de file créent et suppriment aussi une base éphémère.
+
+1. Réserver un **cluster jetable neuf**. Créer les bases `mimt_ci` pour la concurrence et `mimt_ci_contracts` pour les contrats. Aucune donnée partagée. Utiliser un propriétaire de test autorisé à créer les rôles et bases du cluster.
+2. Sur `mimt_ci_contracts` uniquement, exécuter le [préambule CI](../../.github/ci/contract-db.sql) puis tous les fichiers `supabase/migrations/*.sql` en ordre lexical avec `psql -X -v ON_ERROR_STOP=1`. Le préambule refuse un autre nom, crée deux rôles sans connexion et une fonction `auth.uid()` qui renvoie NULL. Ce test ne certifie pas les politiques d’une session Supabase réelle.
+3. Définir `TEST_DATABASE_URL` pour les contrats et `MIMT_RATE_LIMIT_TEST_DATABASE_URL` pour la concurrence sur les deux bases jetables. Ne jamais écrire les valeurs dans Git. Depuis la racine, lancer `pnpm install --frozen-lockfile`, `pnpm --filter @mimt/shared build` et `pnpm --filter @mimt/api test`.
+4. Confirmer zéro échec, zéro test ignoré et zéro test en attente. La CI vérifie le rapport JSON. Détruire uniquement l’instance de test à la fin de l’exercice.
 
 ### TODO
 

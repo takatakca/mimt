@@ -27,18 +27,18 @@
     "@fastify/helmet": "^13.1.2",
     "@fastify/rate-limit": "^11.2.1",
     "@mimt/shared": "workspace:*",
-    "fastify": "^5.12.5",
+    "fastify": "^5.12.6",
     "jose": "^6.2.12",
     "pino": "^10.4.0",
     "postgres": "^3.4.9",
     "stripe": "^23.0.0",
     "twilio": "^6.1.2",
-    "zod": "^4.6.5"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.20.5",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
-    "vitest": "^3.2.7"
+    "vitest": "^4.1.12"
   }
 }

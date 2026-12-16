@@ -1,3 +1,8 @@
+
+## 15 décembre 2026 UTC — Sécurité du verrou et contrats SQL
+
+Vérifier la CI et son rapport API sur la nouvelle tête. Revoir les deux avis hauts du graphe mobile, `GHSA-qr28-fpjm-wq7f` (decode-uri-component) et `GHSA-mrhx-c7xc-m3w5` (Zod de la CLI Expo), puis uuid, glob, minimatch et le second avis de décodage. Vérifier les versions de Metro et des types React. Tester la navigation et la génération native avant toute mise à jour majeure. Maintenir les revues #2 et #3 distinctes et synchroniser l’identité avec le dépôt de production.
+
 ## Complément audit indépendant — 14 décembre 2026 — 08:41 EST
 
 ## Reprise MIMT — 14 décembre 2026 — file successorale / 41 contrôles
