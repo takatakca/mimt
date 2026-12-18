@@ -1,3 +1,17 @@
 packages:
   - "apps/*"
   - "packages/*"
+
+# Correctifs transitifs compatibles avec les versions majeures utilisées par chaque outil.
+overrides:
+  "fast-uri@3": "^3.1.9"
+  "fast-uri@4": "^4.2.3"
+  "ip-address@10": "^10.7.4"
+  "cross-spawn@7": "^7.1.1"
+  "node-forge@1": "^1.4.4"
+  "follow-redirects@1": "^1.16.2"
+  "qs@6": "^6.16.1"
+  "ws@8": "^8.23.0"
+  "ws@7": "^7.5.14"
+  "terser@5": "^5.51.3"
+  "glob@13": "^13.0.7"
