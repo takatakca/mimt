@@ -421,3 +421,13 @@ Le crawl public FR du 10 décembre montre Free à 120 minutes app-à-app, Essent
 
 **Décision conservatoire :** un crawl public ne constitue pas une approbation commerciale, contractuelle ou de conformité. Ne pas modifier les prix, caps, disponibilité, parcours de paiement, statut de l'App Web ou fournisseur IA dans le code avant validation écrite de Matt et preuves contractuelles/API. Ne pas écraser le site live avec l'export main, ni activer les CD avant vérification des accès, du docroot, du backup/rollback, de la base MIMT Canada, des migrations/RLS et du fournisseur 9-1-1. La copie publique sur la résidence des données (base Canada / Loi 25) doit être vérifiée sur l'environnement réel avant de rester une promesse ferme.
 
+
+## Addendum d'audit — 10 décembre 2026 (aucune approbation produit)
+
+Les pages publiques observées montrent une offre et un état de lancement différents des sources de vérité actuelles du dépôt : forfaits à 12,99/29,99 $ sur /forfaits et /en/plans, ancien prix Free/Premium sur /comparer, promesses IA (fournisseur Claude/Anthropic, limite 5 minutes, caps $2/$10/$25) et divergence d'ouverture de l'App Web FR/EN. Le code partagé conserve les anciens prix/limites; les pages IA et App Web du dépôt indiquent que certaines fonctions ne sont pas encore disponibles.
+
+**Cet addendum n'autorise ni ne ratifie les promesses du site live.** Ne pas changer prix, caps, fournisseur, durée, capacité, statut de lancement, paiement ou texte contractuel sans validation Matt et preuve que l'API, le contrat fournisseur, le mécanisme de consentement, la facturation et les limites appliquées correspondent. Pour la parité FR/EN, choisir d'abord un statut de lancement vérifié; ne pas remplacer une version par une autre à l'aveugle.
+
+Les tests automatiques de canoniques/hreflang et de claims IA sont sur la branche `agent/mimt-finalization-20261210`, PR #2 ouverte; CI #48655394241 réussie. La PR n'est pas fusionnée. Aucune mise en production n'est autorisée par ces tests; vérifier d'abord l'état actuel des gates CD.
+
+2026-12-18 — Taktak. La section du 10 décembre ci-dessus est historique. PR #2 actualisée sur a5238f10, 11 tests locaux réussis. Vérifier la nouvelle CI avant fusion. Déploiement non confirmé.

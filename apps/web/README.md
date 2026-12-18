@@ -124,3 +124,9 @@ Avant d'activer la synchronisation du site, comparer les contenus du site live e
 ### Parité avant première publication
 
 Consulter `docs/WEB_PARITY_AUDIT.md`. En complément de `MIMT_WEB_DEPLOY_ENABLED=true`, définir `MIMT_WEB_PARITY_REVIEWED=true` **seulement après** revue du site live et de la version FR/EN en staging. Le marqueur distant doit contenir `mimt.ca`, et les mises à jour sauvegardent d'abord le site hors répertoire public sous `~/.mimt-web-backups/<SHA>/`. La synchronisation ne supprime plus automatiquement les fichiers distants.
+
+## Vérification de parité produit — 10 décembre 2026
+
+Le site public observé ne correspond plus complètement à cette source : `/forfaits/` et `/en/plans/` affichent 12,99 $ Essentiel / 29,99 $ Premium; `/comparer/` garde l'ancienne offre; les pages IA en ligne nomment Claude/Anthropic, donnent une limite de cinq minutes et des caps IA; l'App Web française et anglaise donnent des statuts d'ouverture différents. Le dépôt, `packages/shared/src/plans.ts`, `AiPage.tsx` et `WebAppPage.tsx` n'ont pas ces changements. Référence détaillée : [docs/FINALIZATION_AUDIT_2026-12-10.md](../../docs/FINALIZATION_AUDIT_2026-12-10.md).
+
+**Ne pas déployer l'export du dépôt pour écraser le site public** avant que Matt confirme l'offre et le statut de lancement et qu'une comparaison visuelle FR/EN, une sauvegarde/restauration et le marqueur du docroot soient vérifiés. Le build CI/artefact n'est pas une preuve de publication.
