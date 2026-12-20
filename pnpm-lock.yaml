@@ -4,19 +4,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-overrides:
-  fast-uri@3: ^3.1.9
-  fast-uri@4: ^4.2.3
-  ip-address@10: ^10.7.4
-  cross-spawn@7: ^7.1.1
-  node-forge@1: ^1.4.4
-  follow-redirects@1: ^1.16.2
-  qs@6: ^6.16.1
-  ws@8: ^8.23.0
-  ws@7: ^7.5.14
-  terser@5: ^5.51.3
-  glob@13: ^13.0.7
-
 importers:
 
   .: {}
@@ -131,7 +118,7 @@ importers:
         version: 57.0.22(expo@57.0.27)(react-native@0.86.3(@babel/core@7.29.7)(@react-native/metro-config@0.87.1(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.3))(react@19.2.3)(typescript@6.0.3)
       expo-router:
         specifier: ~57.0.25
-        version: 57.0.25(c7048c1b8cb3c8c69b8373190136d685)
+        version: 57.0.25(dvtfd2m5zuv2orfgu4afwslnjy)
       expo-secure-store:
         specifier: ~57.0.4
         version: 57.0.4(expo@57.0.27)
@@ -970,7 +957,7 @@ packages:
   '@expo/ws-tunnel@2.0.1':
     resolution: {integrity: sha512-mljsRffbOHzmSimYQbQu9h9NR3alwCCwEEouRGFL4QRTt8dNvsNtKEPa/5jHmtDLDtsh4xXsWKwzjN9BTpeXHQ==}
     peerDependencies:
-      ws: ^8.23.0
+      ws: ^8.0.0
 
   '@expo/xcpretty@4.4.6':
     resolution: {integrity: sha512-uRaZZ/IsX1WkFW69xxTZtMeRvI5ziD9yoian+FMqdhITkU6NGvIWd5uRMh2Gbo/6xstpQ4v0GtF1V5YatTwzDA==}
@@ -4072,7 +4059,7 @@ packages:
       sass-embedded: ^1.70.0
       stylus: '>=0.54.8'
       sugarss: ^5.0.0
-      terser: ^5.51.3
+      terser: ^5.16.0
       tsx: ^4.8.1
       yaml: ^2.4.2
     peerDependenciesMeta:
@@ -4880,7 +4867,7 @@ snapshots:
       ws: 8.23.2
       zod: 3.25.76
     optionalDependencies:
-      expo-router: 57.0.25(c7048c1b8cb3c8c69b8373190136d685)
+      expo-router: 57.0.25(dvtfd2m5zuv2orfgu4afwslnjy)
       react-native: 0.86.3(@babel/core@7.29.7)(@react-native/metro-config@0.87.1(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.3)
     transitivePeerDependencies:
       - '@expo/dom-webview'
@@ -5156,7 +5143,7 @@ snapshots:
       react: 19.2.3
     optionalDependencies:
       '@expo/metro-runtime': 57.0.16(@expo/log-box@57.0.4)(expo@57.0.27)(react-dom@19.2.3(react@19.2.3))(react-native@0.86.3(@babel/core@7.29.7)(@react-native/metro-config@0.87.1(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.3))(react@19.2.3)
-      expo-router: 57.0.25(c7048c1b8cb3c8c69b8373190136d685)
+      expo-router: 57.0.25(dvtfd2m5zuv2orfgu4afwslnjy)
       react-dom: 19.2.3(react@19.2.3)
     transitivePeerDependencies:
       - supports-color
@@ -6666,7 +6653,7 @@ snapshots:
       - supports-color
       - typescript
 
-  expo-router@57.0.25(c7048c1b8cb3c8c69b8373190136d685):
+  expo-router@57.0.25(dvtfd2m5zuv2orfgu4afwslnjy):
     dependencies:
       '@expo/log-box': 57.0.4(@expo/dom-webview@57.0.1)(expo@57.0.27)(react-native@0.86.3(@babel/core@7.29.7)(@react-native/metro-config@0.87.1(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.3))(react@19.2.3)
       '@expo/metro-runtime': 57.0.16(@expo/log-box@57.0.4)(expo@57.0.27)(react-dom@19.2.3(react@19.2.3))(react-native@0.86.3(@babel/core@7.29.7)(@react-native/metro-config@0.87.1(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.3))(react@19.2.3)
