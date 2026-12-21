@@ -1,0 +1,18 @@
+name: MIMT live health (manual, GET-only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: GET health (requires repo variable MIMT_HEALTH_URL)
+        env:
+          HEALTH_URL: ${{ vars.MIMT_HEALTH_URL }}
+        run: |
+          if [ -z "$HEALTH_URL" ]; then echo "BLOCKER: repo variable MIMT_HEALTH_URL not set"; exit 1; fi
+          code=$(curl --silent --show-error --connect-timeout 15 --max-time 25 -o /tmp/h -w '%{http_code}' "$HEALTH_URL")
+          echo "http_status=$code"; head -c 600 /tmp/h; echo
+          test "$code" = "200"
